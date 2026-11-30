@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГрузоПуть — Грузоперевозки по России</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">🚚 Грузо<span>Путь</span></div>
+            <nav class="nav">
+                <a href="#services">Услуги</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#map">Карта филиалов</a>
+                <a href="#contacts" class="btn-bot">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Надежная доставка грузов по всей России</h1>
+            <p>Рассчитайте точную стоимость и ориентировочные сроки перевозки онлайн за 10 секунд.</p>
+            <a href="#calculator" class="btn-primary">Рассчитать стоимость</a>
+        </div>
+    </section>
+
+    <section id="services" class="services container">
+        <h2>Наши услуги</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">📦</div>
+                <h3>Сборные грузы</h3>
+                <p>Выгодная перевозка небольших партий от 1 кг в составе попутного транспорта по всей стране.</p>
+            </div>
+            <div class="card">
+                <div class="icon">⚡</div>
+                <h3>Экспресс-доставка</h3>
+                <p>Ускоренная отправка срочных документов и коммерческих грузов приоритетными рейсами.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🛡️</div>
+                <h3>Страхование и упаковка</h3>
+                <p>Жесткая обрешетка, пломбирование и полная материальная ответственность за сохранность.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <h2>Калькулятор стоимости доставки</h2>
+            <div class="calc-box">
+                <div class="calc-inputs">
+                    <div class="form-group">
+                        <label for="city-from">Город отправления:</label>
+                        <select id="city-from">
+                            <option value="chita" selected>Чита</option>
+                            <option value="irkutsk">Иркутск</option>
+                            <option value="novosibirsk">Новосибирск</option>
+                            <option value="moscow">Москва</option>
+                            <option value="vladivostok">Владивосток</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city-to">Город назначения:</label>
+                        <select id="city-to">
+                            <option value="chita">Чита</option>
+                            <option value="irkutsk">Иркутск</option>
+                            <option value="novosibirsk">Новосибирск</option>
+                            <option value="moscow" selected>Москва</option>
+                            <option value="vladivostok">Владивосток</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Вес груза (кг):</label>
+                        <input type="number" id="weight" value="15" min="1" max="20000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tariff">Тариф перевозки:</label>
+                        <select id="tariff">
+                            <option value="standard" selected>Стандарт (авто / жд)</option>
+                            <option value="express">Экспресс (ускоренный ×1.6)</option>
+                            <option value="fragile">Хрупкий груз (+обрешетка ×1.3)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="calc-result">
+                    <div class="result-item">
+                        <span>Расстояние маршрута:</span>
+                        <strong id="res-distance">6 200 км</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Примерный срок:</span>
+                        <strong id="res-days">8–10 дн.</strong>
+                    </div>
+                    <div class="result-total">
+                        <span>Итоговая стоимость:</span>
+                        <strong id="res-price">0 ₽</strong>
+                    </div>
+                    <button id="order-btn" class="btn-primary full-width">Оформить заявку</button>
+                    <p id="order-msg" class="order-success"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="map" class="map-section container">
+        <h2>Карта регионов доставки и терминалов</h2>
+        <p class="map-desc">Выберите города в калькуляторе выше — маршрут автоматически отобразится на схеме.</p>
+        <div class="map-wrapper" style="background: #1a2536; padding: 20px;">
+            <svg viewBox="0 0 900 380" style="width: 100%; height: auto; display: block;">
+                <!-- Контур территории России -->
+                <path d="M70,150 L140,100 L240,85 L350,70 L480,65 L620,75 L760,95 L850,130 L835,210 L795,260 L820,340 L765,335 L720,285 L645,305 L555,295 L420,265 L310,275 L210,260 L120,245 L75,200 Z" 
+                      fill="#26354d" stroke="#3d5275" stroke-width="2"/>
+                
+                <!-- Базовая магистраль -->
+                <polyline points="140,210 420,255 555,285 635,295 805,330" 
+                          fill="none" stroke="#4f6891" stroke-width="3" stroke-dasharray="6,6"/>
+
+                <!-- Активный маршрут из калькулятора -->
+                <line id="route-line" x1="635" y1="295" x2="140" y2="210" 
+                      stroke="#ff7a00" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Города-терминалы -->
+                <g fill="#fff" font-size="14" font-weight="bold">
+                    <circle cx="140" cy="210" r="8" fill="#ff7a00" stroke="#fff" stroke-width="2"/>
+                    <text x="140" y="192" text-anchor="middle">Москва</text>
+
+                    <circle cx="420" cy="255" r="8" fill="#ff7a00" stroke="#fff" stroke-width="2"/>
+                    <text x="420" y="237" text-anchor="middle">Новосибирск</text>
+
+                    <circle cx="555" cy="285" r="8" fill="#ff7a00" stroke="#fff" stroke-width="2"/>
+                    <text x="555" y="267" text-anchor="middle">Иркутск</text>
+
+                    <circle cx="635" cy="295" r="8" fill="#ff7a00" stroke="#fff" stroke-width="2"/>
+                    <text x="645" y="277" text-anchor="middle">Чита</text>
+
+                    <circle cx="805" cy="330" r="8" fill="#ff7a00" stroke="#fff" stroke-width="2"/>
+                    <text x="795" y="312" text-anchor="middle">Владивосток</text>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <footer id="contacts" class="footer">
+        <div class="container footer-content">
+            <div>
+                <strong>© 2026 ГрузоПуть</strong> — Информационный портал транспортной компании.
+            </div>
+            <div>
+                Горячая линия: 8 (800) 555-35-35 | info@gruzoput.ru
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const coords = {
+            moscow:      { x: 140, y: 210 },
+            novosibirsk: { x: 420, y: 255 },
+            irkutsk:     { x: 555, y: 285 },
+            chita:       { x: 635, y: 295 },
+            vladivostok: { x: 805, y: 330 }
+        };
+        function updateMapRoute() {
+            const cFrom = coords[document.getElementById('city-from').value];
+            const cTo = coords[document.getElementById('city-to').value];
+            const line = document.getElementById('route-line');
+            line.setAttribute('x1', cFrom.x);
+            line.setAttribute('y1', cFrom.y);
+            line.setAttribute('x2', cTo.x);
+            line.setAttribute('y2', cTo.y);
+        }
+        document.getElementById('city-from').addEventListener('change', updateMapRoute);
+        document.getElementById('city-to').addEventListener('change', updateMapRoute);
+        updateMapRoute();
+    </script>
+</body>
+</html>
