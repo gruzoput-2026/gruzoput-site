@@ -67,6 +67,7 @@
     const mapBox = document.getElementById("real-map");
     mapBox.innerHTML = '<iframe id="ymap-frame" style="width:100%;height:100%;border:0;border-radius:12px;" allowfullscreen></iframe>';
     const yFrame = document.getElementById("ymap-frame");
+    const yBase = "https://" + "yandex.ru" + "/map-widget" + "/v1/";
 
     function calc() {
         const c1 = fSel.value, c2 = tSel.value;
@@ -79,7 +80,7 @@
             document.getElementById("r-dist").textContent = "По городу";
             document.getElementById("r-days").textContent = "1 дн.";
             document.getElementById("r-price").textContent = Math.round((600 + w * 15) * m).toLocaleString("ru-RU") + " ₽";
-            yFrame.src = "https://yandex.ru" + p1.lon + "," + p1.lat + "&z=11&pt=" + p1.lon + "," + p1.lat + ",pm2orgm";
+            yFrame.src = yBase + "?ll=" + p1.lon + "," + p1.lat + "&z=11&pt=" + p1.lon + "," + p1.lat + ",pm2orgm";
         } else {
             const R = 6371;
             const dLat = (p2.lat - p1.lat) * Math.PI / 180, dLon = (p2.lon - p1.lon) * Math.PI / 180;
@@ -89,7 +90,7 @@
             document.getElementById("r-dist").textContent = d.toLocaleString("ru-RU") + " км";
             document.getElementById("r-days").textContent = dm + "–" + (dm + 2) + " дн.";
             document.getElementById("r-price").textContent = Math.round((900 + d * 0.48 * Math.pow(w, 0.75)) * m).toLocaleString("ru-RU") + " ₽";
-            yFrame.src = "https://yandex.ru" + p1.lat + "," + p1.lon + "~" + p2.lat + "," + p2.lon + "&rtt=auto";
+            yFrame.src = yBase + "?rtext=" + p1.lat + "," + p1.lon + "~" + p2.lat + "," + p2.lon + "&rtt=auto";
         }
         document.getElementById("order-msg").textContent = "";
     }
