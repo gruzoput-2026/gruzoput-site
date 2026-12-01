@@ -64,10 +64,52 @@
         calc();
     });
 
+    // Перевод координат в X, Y для SVG карты России (1000 x 450)
+    function toXY(lat, lon) {
+        const x = ((lon - 19) / (170 - 19)) * 920 + 40;
+        const y = 410 - ((lat - 41) / (72 - 41)) * 370;
+        return { x: Math.round(x), y: Math.round(y) };
+    }
+
     const mapBox = document.getElementById("real-map");
-    mapBox.innerHTML = '<iframe id="ymap-frame" style="width:100%;height:100%;border:0;border-radius:12px;" allowfullscreen></iframe>';
-    const yFrame = document.getElementById("ymap-frame");
-    const yBase = "https://" + "yandex.ru" + "/map-widget" + "/v1/";
+    mapBox.style.background = "#0f172a";
+    mapBox.style.position = "relative";
+
+    function drawMap(c1, c2, p1, p2, dist, price) {
+        const pt1 = toXY(p1.lat, p1.lon);
+        const pt2 = toXY(p2.lat, p2.lon);
+        let dots = "";
+        for (const k in cities) {
+            const pt = toXY(cities[k].lat, cities[k].lon);
+            dots += '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="2.5" fill="#475569"/>';
+        }
+        const hubs = ["Калининград","Санкт-Петербург","Москва","Сочи","Екатеринбург","Новосибирск","Иркутск","Чита","Якутск","Хабаровск","Владивосток","Магадан"];
+        let hubLabels = "";
+        hubs.forEach(h => {
+            if (cities[h]) {
+                const pt = toXY(cities[h].lat, cities[h].lon);
+                hubLabels += '<text x="' + (pt.x + 6) + '" y="' + (pt.y + 3) + '" fill="#94a3b8" font-size="11" font-family="sans-serif">' + h + '</text>';
+            }
+        });
+
+        const midX = (pt1.x + pt2.x) / 2;
+        const midY = Math.min(pt1.y, pt2.y) - 35;
+        const pathD = "M " + pt1.x + " " + pt1.y + " Q " + midX + " " + midY + " " + pt2.x + " " + pt2.y;
+
+        mapBox.innerHTML =
+            '<svg viewBox="0 0 1000 450" style="width:100%;height:100%;display:block;">' +
+            '<defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="#1e293b" stroke-width="1"/></pattern></defs>' +
+            '<rect width="1000" height="450" fill="url(#grid)"/>' +
+            dots + hubLabels +
+            (c1 !== c2 ? '<path d="' + pathD + '" fill="none" stroke="#f97316" stroke-width="4" stroke-dasharray="8,5"/>' : '') +
+            '<circle cx="' + pt1.x + '" cy="' + pt1.y + '" r="7" fill="#f97316" stroke="#fff" stroke-width="2"/>' +
+            '<text x="' + pt1.x + '" y="' + (pt1.y - 12) + '" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">' + c1 + '</text>' +
+            (c1 !== c2 ? '<circle cx="' + pt2.x + '" cy="' + pt2.y + '" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2"/>' +
+            '<text x="' + pt2.x + '" y="' + (pt2.y - 12) + '" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">' + c2 + '</text>' : '') +
+            '<rect x="20" y="385" width="440" height="45" rx="8" fill="#1e293b" stroke="#334155"/>' +
+            '<text x="35" y="413" fill="#f8fafc" font-size="15" font-weight="bold">Маршрут: ' + c1 + ' → ' + c2 + ' | ' + dist + ' | ' + price + '</text>' +
+            '</svg>';
+    }
 
     function calc() {
         const c1 = fSel.value, c2 = tSel.value;
@@ -76,32 +118,12 @@
         const m = Number(tariffSel.value) || 1;
         document.getElementById("r-route").textContent = c1 + " → " + c2;
 
+        let distText = "", priceText = "";
         if (c1 === c2) {
-            document.getElementById("r-dist").textContent = "По городу";
+            distText = "По городу";
+            priceText = Math.round((600 + w * 15) * m).toLocaleString("ru-RU") + " ₽";
+            document.getElementById("r-dist").textContent = distText;
             document.getElementById("r-days").textContent = "1 дн.";
-            document.getElementById("r-price").textContent = Math.round((600 + w * 15) * m).toLocaleString("ru-RU") + " ₽";
-            yFrame.src = yBase + "?ll=" + p1.lon + "," + p1.lat + "&z=11&pt=" + p1.lon + "," + p1.lat + ",pm2orgm";
+            document.getElementById("r-price").textContent = priceText;
         } else {
             const R = 6371;
-            const dLat = (p2.lat - p1.lat) * Math.PI / 180, dLon = (p2.lon - p1.lon) * Math.PI / 180;
-            const a = Math.sin(dLat / 2) ** 2 + Math.cos(p1.lat * Math.PI / 180) * Math.cos(p2.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-            const d = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25);
-            const dm = Math.max(1, Math.ceil(d / (m === 1.7 ? 1400 : (m === 0.9 ? 600 : 750))));
-            document.getElementById("r-dist").textContent = d.toLocaleString("ru-RU") + " км";
-            document.getElementById("r-days").textContent = dm + "–" + (dm + 2) + " дн.";
-            document.getElementById("r-price").textContent = Math.round((900 + d * 0.48 * Math.pow(w, 0.75)) * m).toLocaleString("ru-RU") + " ₽";
-            yFrame.src = yBase + "?rtext=" + p1.lat + "," + p1.lon + "~" + p2.lat + "," + p2.lon + "&rtt=auto";
-        }
-        document.getElementById("order-msg").textContent = "";
-    }
-
-    fSel.onchange = calc;
-    tSel.onchange = calc;
-    document.getElementById("weight").oninput = calc;
-    document.getElementById("order-btn").onclick = function() {
-        const phone = document.getElementById("phone").value.trim() || "не указан";
-        document.getElementById("order-msg").textContent = "✅ Заявка " + fSel.value + " → " + tSel.value + " (" + document.getElementById("r-price").textContent + ", тел: " + phone + ") принята!";
-    };
-
-    calc();
-})();
