@@ -4,119 +4,77 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ГрузоПуть — Грузоперевозки по России</title>
-<link rel="stylesheet" href="https://unpkg.com" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
-html{scroll-behavior:smooth}
 body{background:#f4f6f9;color:#1e293b;line-height:1.6}
 .c{max-width:1160px;margin:0 auto;padding:0 20px}
-h2{text-align:center;font-size:30px;margin-bottom:10px;color:#0f172a}
-.sub{text-align:center;color:#64748b;margin-bottom:35px;font-size:16px}
-header{background:#0f172a;color:#fff;padding:15px 0;position:sticky;top:0;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+header{background:#0f172a;color:#fff;padding:15px 0;position:sticky;top:0;z-index:1000}
 .hw{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:24px;font-weight:800}.logo span{color:#f97316}
 nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-nav a{color:#cbd5e1;text-decoration:none;font-size:15px;font-weight:500}nav a:hover{color:#f97316}
-.btn{background:#f97316;color:#fff;padding:12px 26px;border:none;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;transition:.2s}
-.btn:hover{background:#ea580c;transform:translateY(-2px)}
+nav a{color:#cbd5e1;text-decoration:none;font-size:15px;font-weight:500}
+.btn{background:#f97316;color:#fff;padding:12px 26px;border:none;border-radius:8px;font-weight:700;text-decoration:none;display:inline-block}
 .hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;text-align:center;padding:70px 20px}
 .hero h1{font-size:36px;margin-bottom:14px;font-weight:800}
-.hero p{color:#cbd5e1;max-width:620px;margin:0 auto 26px;font-size:18px}
 section{padding:60px 0}
+h2{text-align:center;font-size:30px;margin-bottom:10px;color:#0f172a}
+.sub{text-align:center;color:#64748b;margin-bottom:35px;font-size:16px}
 .grid-9{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.service-card{background:#fff;padding:30px 24px;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.05);text-align:center;border:1px solid #e2e8f0;transition:.25s}
-.service-card:hover{transform:translateY(-6px);box-shadow:0 12px 25px rgba(249,115,22,.15);border-color:#f97316}
-.service-icon{font-size:44px;margin-bottom:14px}
-.service-card h3{font-size:19px;margin-bottom:10px;color:#0f172a}
-.service-card p{font-size:14px;color:#475569}
+.service-card{background:#fff;padding:30px 24px;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.05);text-align:center;border:1px solid #e2e8f0}
 .tariffs-sec{background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
 .grid-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px}
-.tariff-card{background:#f8fafc;padding:22px 16px;border-radius:14px;border:2px solid #cbd5e1;text-align:center;cursor:pointer;transition:.25s;display:flex;flex-direction:column;justify-content:space-between}
-.tariff-card:hover{transform:translateY(-6px);border-color:#f97316;background:#fff;box-shadow:0 12px 24px rgba(249,115,22,.18)}
-.tariff-card.active{background:#0f172a;color:#fff;border-color:#f97316}
-.tariff-card.active p{color:#cbd5e1}
+.tariff-card{background:#f8fafc;padding:22px 16px;border-radius:14px;border:2px solid #cbd5e1;text-align:center;cursor:pointer}
 .t-price{font-size:22px;font-weight:800;color:#f97316;margin:8px 0}
-.tariff-card p{font-size:13px;color:#475569;margin-bottom:14px}
-.t-badge{font-size:12px;font-weight:700;color:#f97316;text-transform:uppercase}
-.calc{background:#e2e8f0}
-.cb{background:#fff;border-radius:16px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;box-shadow:0 10px 25px rgba(0,0,0,.07)}
-@media(max-width:768px){.cb{grid-template-columns:1fr}}
-.fg{margin-bottom:14px}.fg label{display:block;font-weight:600;margin-bottom:4px;font-size:14px}
-.fg select,.fg input{width:100%;padding:11px;border:1px solid #94a3b8;border-radius:8px;font-size:15px}
-.rb{background:#0f172a;color:#fff;border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center}
-.rr{display:flex;justify-content:space-between;padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed #334155;color:#cbd5e1}
-.rr strong{color:#fff}
-.rt{display:flex;justify-content:space-between;align-items:center;margin:14px 0 18px;font-size:19px}
-.rt strong{font-size:28px;color:#f97316}
-#real-map{width:100%;height:450px;border-radius:14px;border:3px solid #0f172a;background:#cbd5e1}
-.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.c-card{background:#fff;padding:24px;border-radius:12px;border:1px solid #e2e8f0}
-footer{background:#0f172a;color:#94a3b8;text-align:center;padding:24px;font-size:14px;margin-top:40px}
 </style>
 </head>
 <body>
-
 <header><div class="c hw"><div class="logo">🚚 Грузо<span>Путь</span></div>
 <nav><a href="#services">Услуги</a><a href="#tariffs">Тарифы</a><a href="#calculator">Калькулятор</a><a href="#map">Карта</a><a href="#contacts" class="btn" style="padding:8px 16px">Контакты</a></nav></div></header>
-
-<div class="hero"><div class="c"><h1>Грузоперевозки по всей России</h1><p>Доставка в 148 городов РФ от Калининграда до Владивостока. Рассчитайте стоимость и маршрут на карте за 5 секунд.</p><a href="#calculator" class="btn">Рассчитать стоимость</a></div></div>
-
-<section id="services" class="c"><h2>Наши услуги</h2><p class="sub">Полный комплекс транспортно-логистических решений по всей стране</p><div class="grid-9">
-<div class="service-card"><div class="service-icon">📦</div><h3>1. Сборные грузы</h3><p>От 1 кг в составе попутных фур по РФ.</p></div>
-<div class="service-card"><div class="service-icon">🚛</div><h3>2. Выделенный транспорт</h3><p>Отдельные машины от 1,5 до 20 тонн.</p></div>
-<div class="service-card"><div class="service-icon">⚡</div><h3>3. Экспресс-доставка</h3><p>Ускоренная отправка срочных грузов.</p></div>
-<div class="service-card"><div class="service-icon">🚂</div><h3>4. ЖД перевозки</h3><p>Контейнерные и вагонные отправки.</p></div>
-<div class="service-card"><div class="service-icon">✈️</div><h3>5. Авиадоставка</h3><p>Быстрая доставка в аэропорты РФ.</p></div>
-<div class="service-card"><div class="service-icon">❄️</div><h3>6. Рефрижераторы</h3><p>Терморежим от -20°C до +15°C.</p></div>
-<div class="service-card"><div class="service-icon">🏗️</div><h3>7. Негабаритные грузы</h3><p>Спецтехника и станки на тралах.</p></div>
-<div class="service-card"><div class="service-icon">🛡️</div><h3>8. Страхование и упаковка</h3><p>Жесткая обрешетка и пломбирование.</p></div>
-<div class="service-card"><div class="service-icon">🏬</div><h3>9. Складское хранение</h3><p>Хранение и кросс-докинг на терминалах.</p></div>
+<div class="hero"><div class="c"><h1>Грузоперевозки по всей России</h1><p>Доставка в 148 городов РФ. Рассчитайте стоимость и маршрут на карте.</p><a href="#calculator" class="btn">Рассчитать стоимость</a></div></div>
+<section id="services" class="c"><h2>Наши услуги</h2><p class="sub">Полный комплекс транспортных решений</p>
+<div class="grid-9">
+<div class="service-card"><h3>1. Сборные грузы</h3><p>От 1 кг по РФ.</p></div>
+<div class="service-card"><h3>2. Выделенный транспорт</h3><p>Машины от 1,5 до 20 тонн.</p></div>
+<div class="service-card"><h3>3. Экспресс-доставка</h3><p>Срочные грузы.</p></div>
 </div></section>
-
-<section id="tariffs" class="tariffs-sec"><div class="c"><h2>Тарифы перевозок</h2><p class="sub">Нажмите на любой тариф, чтобы сразу перейти к расчету по нему</p><div class="grid-6">
-<div class="tariff-card" data-tariff="0.85"><div><h3>Эконом</h3><div class="t-price">× 0.85</div><p>Сборная отправка по минимальной цене.</p></div><span class="t-badge">Выбрать тариф →</span></div>
-<div class="tariff-card" data-tariff="0.9"><div><h3>ЖД перевозки</h3><div class="t-price">× 0.9</div><p>Контейнер / вагон на дальние расстояния.</p></div><span class="t-badge">Выбрать тариф →</span></div>
-<div class="tariff-card active" data-tariff="1"><div><h3>Стандарт ★</h3><div class="t-price">× 1.0</div><p>Ежедневные авторейсы с GPS-контролем.</p></div><span class="t-badge">Выбрать тариф →</span></div>
-<div class="tariff-card" data-tariff="1.3"><div><h3>Хрупкий груз</h3><div class="t-price">× 1.3</div><p>Жесткая обрешетка + запрет штабеля.</p></div><span class="t-badge">Выбрать тариф →</span></div>
-<div class="tariff-card" data-tariff="1.45"><div><h3>Рефрижератор</h3><div class="t-price">× 1.45</div><p>Поддержание заданной температуры.</p></div><span class="t-badge">Выбрать тариф →</span></div>
-<div class="tariff-card" data-tariff="1.7"><div><h3>Экспресс / Авиа</h3><div class="t-price">× 1.7</div><p>Максимальная скорость доставки.</p></div><span class="t-badge">Выбрать тариф →</span></div>
+<section id="tariffs" class="tariffs-sec"><div class="c"><h2>Тарифы перевозок</h2><div class="grid-6">
+<div class="tariff-card"><h3>Эконом</h3><div class="t-price">× 0.85</div></div>
+<div class="tariff-card"><h3>Стандарт</h3><div class="t-price">× 1.0</div></div>
+<div class="tariff-card"><h3>Экспресс</h3><div class="t-price">× 1.7</div></div>
 </div></div></section>
-
-<section id="calculator" class="calc"><div class="c"><h2>Калькулятор доставки</h2><div class="cb">
+<section id="calculator" style="background:#e2e8f0;padding:50px 0"><div class="c"><h2>Калькулятор доставки</h2>
+<div style="background:#fff;border-radius:14px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
 <div>
-<div class="fg"><label>Откуда:</label><select id="c-from"></select></div>
-<div class="fg"><label>Куда:</label><select id="c-to"></select></div>
-<div class="fg"><label>Вес (кг):</label><input type="number" id="weight" value="20" min="1"></div>
-<div class="fg"><label>Тариф:</label><select id="tariff">
-<option value="0.85">Эконом (×0.85)</option>
-<option value="0.9">ЖД перевозки (×0.9)</option>
-<option value="1" selected>Стандарт (×1.0)</option>
-<option value="1.3">Хрупкий груз (×1.3)</option>
-<option value="1.45">Рефрижератор (×1.45)</option>
-<option value="1.7">Экспресс / Авиа (×1.7)</option>
-</select></div>
+<p style="margin-bottom:10px"><b>Откуда:</b><select id="c-from" style="width:100%;padding:9px;border-radius:8px"></select></p>
+<p style="margin-bottom:10px"><b>Куда:</b><select id="c-to" style="width:100%;padding:9px;border-radius:8px"></select></p>
+<p style="margin-bottom:10px"><b>Вес (кг):</b><input type="number" id="weight" value="20" min="1" style="width:100%;padding:9px;border-radius:8px"></p>
+<p><b>Тариф:</b><select id="tariff" style="width:100%;padding:9px;border-radius:8px"><option value="0.85">Эконом (×0.85)</option><option value="0.9">ЖД (×0.9)</option><option value="1" selected>Стандарт (×1.0)</option><option value="1.3">Хрупкий (×1.3)</option><option value="1.45">Рефрижератор (×1.45)</option><option value="1.7">Экспресс (×1.7)</option></select></p>
 </div>
-<div class="rb">
-<div class="rr"><span>Маршрут:</span><strong id="r-route">Чита → Москва</strong></div>
-<div class="rr"><span>Расстояние:</span><strong id="r-dist">0 км</strong></div>
-<div class="rr"><span>Срок:</span><strong id="r-days">0 дн.</strong></div>
-<div class="rt"><span>Итого:</span><strong id="r-price">0 ₽</strong></div>
-<div class="fg"><input type="tel" id="phone" placeholder="Ваш телефон для заявки (+7...)"></div>
-<button id="order-btn" class="btn" style="width:100%">Оформить заявку</button>
-<div id="order-msg" style="margin-top:10px;color:#4ade80;font-size:14px;text-align:center"></div>
+<div style="background:#0f172a;color:#fff;border-radius:12px;padding:20px">
+<p>Маршрут: <b id="r-route">Чита → Москва</b></p><p>Расстояние: <b id="r-dist">0 км</b></p><p>Срок: <b id="r-days">0 дн.</b></p>
+<p style="font-size:22px;margin:12px 0">Итого: <b id="r-price" style="color:#f97316">0 ₽</b></p>
+<input type="tel" id="phone" placeholder="Ваш телефон (+7...)" style="width:100%;padding:9px;border-radius:8px;border:none;margin-bottom:10px">
+<button id="order-btn" class="btn" style="width:100%;cursor:pointer">Оформить заявку</button><div id="order-msg" style="margin-top:8px;color:#4ade80"></div>
 </div></div></div></section>
-
-<section id="map" class="c"><h2>Карта маршрутов по России</h2><div id="real-map"></div></section>
-
-<section id="contacts" class="c" style="padding-top:0"><h2>Контакты</h2><div class="cg">
-<div class="c-card"><h3>📞 Телефон</h3><p>8 (800) 555-35-35</p></div>
-<div class="c-card"><h3>✉️ Почта</h3><p>info@gruzoput.ru</p></div>
-<div class="c-card"><h3>🏢 Адрес терминала</h3><p>г. Чита, ул. Полины Осипенко (ЧПТК)</p></div>
+<section id="map" class="c"><h2>Карта маршрутов</h2><div id="real-map" style="width:100%;height:400px;border-radius:14px;background:#0f172a"></div></section>
+<section id="contacts" class="c" style="padding-top:0"><h2>Контакты</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div class="service-card"><h3>📞 Телефон</h3><p>8 (800) 555-35-35</p></div>
+<div class="service-card"><h3>✉️ Почта</h3><p>info@gruzoput.ru</p></div>
+<div class="service-card"><h3>🏢 Адрес терминала</h3><p>г. Чита, ул. Полины Осипенко (ЧПТК)</p></div>
 </div></section>
-
-<footer>© 2026 ГрузоПуть — Транспортная компания по всей России.</footer>
-
-<script src="https://unpkg.com"></script>
-<script src="script.js"></script>
+<footer style="background:#0f172a;color:#94a3b8;text-align:center;padding:20px;margin-top:30px">© 2026 ГрузоПуть</footer>
+<script>
+(function(){
+var raw="Абакан:53.72,91.44|Агинское:51.11,114.53|Алейск:54.88,82.09|Ангарск:52.54,103.88|Артем:43.35,132.18|Архангельск:64.54,40.52|Астрахань:46.35,48.03|Ачинск:56.27,90.50|Балаково:52.00,47.80|Балей:51.58,116.63|Барнаул:53.35,83.77|Белгород:50.60,36.59|Бийск:52.54,85.21|Биробиджан:48.79,132.92|Благовещенск:50.29,127.53|Борзя:50.38,116.52|Братск:56.15,101.63|Брянск:53.24,34.36|Великий Новгород:58.52,31.27|Владивосток:43.12,131.89|Владикавказ:43.02,44.68|Владимир:56.13,40.41|Волгоград:48.71,44.51|Волжский:48.79,44.75|Вологда:59.22,39.89|Воронеж:51.67,39.18|Горно-Алтайск:51.95,85.96|Грозный:43.32,45.70|Дарасун:51.65,113.97|Дзержинск:56.24,43.46|Екатеринбург:56.84,60.61|Железногорск:56.25,93.53|Забайкальск:49.64,117.32|Заиграево:51.78,107.60|Зеленогорск:56.11,94.59|Зима:53.92,102.04|Иваново:57.00,40.97|Ижевск:56.85,53.20|Иркутск:52.29,104.31|Йошкар-Ола:56.63,47.89|Казань:55.80,49.11|Калининград:54.71,20.45|Калуга:54.51,36.26|Каменск-Уральский:56.42,61.93|Канск:56.20,95.72|Карымское:51.61,114.34|Кемерово:55.35,86.09|Киров:58.60,49.67|Киселевск:53.99,86.64|Комсомольск-на-Амуре:50.55,137.01|Кострома:57.77,40.93|Краснодар:45.04,38.98|Краснокаменск:50.10,118.04|Красноярск:56.02,92.89|Курган:55.44,65.34|Курск:51.73,36.19|Кызыл:51.72,94.45|Ленинск-Кузнецкий:54.66,86.16|Лесосибирск:58.23,92.48|Липецк:52.61,39.60|Магадан:59.56,150.83|Магнитогорск:53.41,58.98|Майкоп:44.61,40.10|Махачкала:42.98,47.50|Междуреченск:53.68,88.07|Минусинск:53.71,91.68|Могоча:53.73,119.76|Москва:55.76,37.62|Мурманск:68.96,33.08|Набережные Челны:55.74,52.40|Назарово:56.00,90.39|Нальчик:43.48,43.61|Находка:42.82,132.87|Нерчинск:51.98,116.58|Нижневартовск:60.94,76.56|Нижнекамск:55.64,51.82|Нижнеудинск:54.90,99.02|Нижний Новгород:56.33,44.01|Нижний Тагил:57.92,59.97|Новокузнецк:53.76,87.12|Новороссийск:44.72,37.77|Новосибирск:55.01,82.94|Новый Уренгой:66.08,76.68|Норильск:69.35,88.19|Омск:54.99,73.32|Орел:52.97,36.06|Оренбург:51.77,55.10|Орск:51.20,58.56|Пенза:53.20,45.02|Пермь:58.01,56.25|Петровск-Забайкальский:51.28,108.84|Петрозаводск:61.79,34.35|Петропавловск-Камчатский:53.02,158.64|Прокопьевск:53.89,86.71|Псков:57.82,28.33|Ростов-на-Дону:47.24,39.70|Рубцовск:51.50,81.20|Рыбинск:58.05,38.84|Рязань:54.63,39.74|Самара:53.20,50.10|Санкт-Петербург:59.93,30.34|Саранск:54.19,45.18|Саратов:51.53,46.03|Саянск:54.10,102.16|Северодвинск:64.56,39.83|Смоленск:54.78,32.05|Сочи:43.59,39.72|Сретенск:52.24,117.71|Ставрополь:45.04,41.97|Старый Оскол:51.30,37.84|Стерлитамак:53.63,55.95|Сургут:61.25,73.40|Сыктывкар:61.67,50.84|Таганрог:47.21,38.92|Тайшет:55.93,98.00|Тамбов:52.72,41.45|Тверь:56.86,35.92|Тольятти:53.51,49.42|Томск:56.48,84.95|Тула:54.19,37.62|Тулун:54.56,100.57|Тюмень:57.15,65.53|Улан-Удэ:51.83,107.58|Ульяновск:54.31,48.40|Усолье-Сибирское:52.75,103.64|Уссурийск:43.80,131.95|Усть-Илимск:58.00,102.66|Уфа:54.74,55.97|Хабаровск:48.48,135.07|Ханты-Мансийск:61.00,69.00|Хилок:51.36,110.46|Чебоксары:56.15,47.25|Челябинск:55.16,61.44|Черемхово:53.15,103.07|Череповец:59.12,37.90|Черкесск:44.23,42.05|Чернышевск:52.52,117.01|Чита:52.03,113.50|Шахты:47.71,40.21|Шелехов:52.21,104.09|Шилка:51.85,116.03|Элиста:46.31,44.26|Энгельс:51.49,46.12|Южно-Сахалинск:46.96,142.74|Юрга:55.72,84.90|Якутск:62.04,129.68|Ярославль:57.63,39.87|Ясногорск:50.86,115.69";
+var f=document.getElementById("c-from"),t=document.getElementById("c-to"),tr=document.getElementById("tariff"),box=document.getElementById("real-map");
+var items=raw.split("|"),pts={};
+for(var i=0;i<items.length;i++){var s=items.slice(i,i+1).join(""),n=s.split(":").slice(0,1).join(""),c=s.split(":").slice(1,2).join("").split(",");pts[n]={lat:Number(c.slice(0,1).join("")),lon:Number(c.slice(1,2).join(""))};f.add(new Option(n,n,false,n==="Чита"));t.add(new Option(n,n,false,n==="Москва"));}
+function xy(lat,lon){return {x:Math.round(((lon-19)/151)*920+40),y:Math.round(410-((lat-41)/31)*370)};}
+function calc(){var c1=f.value,c2=t.value,p1=pts[c1],p2=pts[c2],w=Math.max(1,Number(document.getElementById("weight").value)||1),m=Number(tr.value)||1;document.getElementById("r-route").textContent=c1+" → "+c2;var dt="",pr="";if(c1===c2){dt="По городу";pr=Math.round((600+w*15)*m).toLocaleString("ru-RU")+" ₽";document.getElementById("r-dist").textContent=dt;document.getElementById("r-days").textContent="1 дн.";document.getElementById("r-price").textContent=pr;}else{var R=6371,dL=(p2.lat-p1.lat)*Math.PI/180,dN=(p2.lon-p1.lon)*Math.PI/180;var a=Math.sin(dL/2)*Math.sin(dL/2)+Math.cos(p1.lat*Math.PI/180)*Math.cos(p2.lat*Math.PI/180)*Math.sin(dN/2)*Math.sin(dN/2);var d=Math.round(R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))*1.25);var dm=Math.max(1,Math.ceil(d/(m===1.7?1400:(m===0.9?600:750))));dt=d.toLocaleString("ru-RU")+" км";pr=Math.round((900+d*0.48*Math.pow(w,0.75))*m).toLocaleString("ru-RU")+" ₽";document.getElementById("r-dist").textContent=dt;document.getElementById("r-days").textContent=dm+"–"+(dm+2)+" дн.";document.getElementById("r-price").textContent=pr;}var a1=xy(p1.lat,p1.lon),a2=xy(p2.lat,p2.lon),dots="";for(var k in pts){var q=xy(pts[k].lat,pts[k].lon);dots+='<circle cx="'+q.x+'" cy="'+q.y+'" r="2.5" fill="#475569"/>';}var mx=(a1.x+a2.x)/2,my=Math.min(a1.y,a2.y)-35;box.innerHTML='<svg viewBox="0 0 1000 450" style="width:100%;height:100%;display:block"><rect width="1000" height="450" fill="#0f172a"/>'+dots+(c1!==c2?'<path d="M '+a1.x+' '+a1.y+' Q '+mx+' '+my+' '+a2.x+' '+a2.y+'" fill="none" stroke="#f97316" stroke-width="4" stroke-dasharray="8,5"/>':'')+'<circle cx="'+a1.x+'" cy="'+a1.y+'" r="7" fill="#f97316" stroke="#fff" stroke-width="2"/><text x="'+a1.x+'" y="'+(a1.y-12)+'" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">'+c1+'</text>'+(c1!==c2?'<circle cx="'+a2.x+'" cy="'+a2.y+'" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2"/><text x="'+a2.x+'" y="'+(a2.y-12)+'" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">'+c2+'</text>':'')+'<rect x="20" y="385" width="460" height="45" rx="8" fill="#1e293b" stroke="#334155"/><text x="35" y="413" fill="#f8fafc" font-size="15" font-weight="bold">Маршрут: '+c1+' → '+c2+' | '+dt+' | '+pr+'</text></svg>';}
+f.onchange=calc;t.onchange=calc;tr.onchange=calc;document.getElementById("weight").oninput=calc;document.getElementById("order-btn").onclick=function(){document.getElementById("order-msg").textContent="✅ Заявка "+f.value+" → "+t.value+" ("+document.getElementById("r-price").textContent+") принята!";};
+calc();
+})();
+</script>
 </body>
 </html>
+
