@@ -1,231 +1,114 @@
-// ДАННЫЕ ТЕЛЕГРАМ-БОТА (ВПИШЕМ СЛЕДУЮЩИМ ШАГОМ):
-const TG_BOT_TOKEN = 'ВСТАВЬ_СЮДА_ТОКЕН_БОТА';
-const TG_CHAT_ID   = 'ВСТАВЬ_СЮДА_ID_ДРУГА';
+const cities = {
+    "Москва": [55.75, 37.61], "Санкт-Петербург": [59.93, 30.33], "Чита": [52.03, 113.50],
+    "Иркутск": [52.28, 104.30], "Хабаровск": [48.48, 135.07], "Владивосток": [43.11, 131.88],
+    "Новосибирск": [55.00, 82.93], "Екатеринбург": [56.83, 60.60], "Казань": [55.79, 49.10],
+    "Нижний Новгород": [56.32, 44.00], "Челябинск": [55.16, 61.43], "Красноярск": [56.01, 92.89],
+    "Самара": [53.19, 50.10], "Уфа": [54.73, 55.97], "Ростов-на-Дону": [47.23, 39.70],
+    "Омск": [54.98, 73.32], "Краснодар": [45.03, 38.97], "Воронеж": [51.67, 39.18],
+    "Пермь": [58.01, 56.25], "Волгоград": [48.70, 44.51], "Саратов": [51.53, 46.03],
+    "Тюмень": [57.15, 65.52], "Тольятти": [53.50, 49.42], "Барнаул": [53.35, 83.76],
+    "Ижевск": [56.85, 53.20], "Ульяновск": [54.31, 48.40], "Томск": [56.48, 84.94],
+    "Кемерово": [55.35, 86.08], "Новокузнецк": [53.75, 87.12], "Рязань": [54.62, 39.73],
+    "Астрахань": [46.34, 48.03], "Пенза": [53.19, 45.01], "Липецк": [52.60, 39.59],
+    "Киров": [58.60, 49.66], "Чебоксары": [56.14, 47.25], "Калининград": [54.71, 20.45],
+    "Тула": [54.19, 37.61], "Курск": [51.73, 36.19], "Сочи": [43.58, 39.72],
+    "Ставрополь": [45.04, 41.96], "Улан-Удэ": [51.83, 107.58], "Тверь": [56.85, 35.91],
+    "Магнитогорск": [53.40, 58.97], "Брянск": [53.24, 34.36], "Белгород": [50.59, 36.58],
+    "Сургут": [61.25, 73.39], "Владимир": [56.12, 40.40], "Архангельск": [64.53, 40.51],
+    "Калуга": [54.51, 36.26], "Якутск": [62.03, 129.67], "Грозный": [43.31, 45.69],
+    "Мурманск": [68.95, 33.08], "Смоленск": [54.78, 32.04], "Вологда": [59.22, 39.89],
+    "Саранск": [54.18, 45.18], "Череповец": [59.12, 37.90], "Орел": [52.97, 36.06],
+    "Тамбов": [52.72, 41.45], "Петрозаводск": [61.78, 34.34], "Кострома": [57.76, 40.92],
+    "Нижневартовск": [60.93, 76.55], "Новороссийск": [44.72, 37.76], "Йошкар-Ола": [56.63, 47.88],
+    "Благовещенск": [50.29, 127.52], "Комсомольск-на-Амуре": [50.54, 137.00], "Сыктывкар": [61.66, 50.83],
+    "Братск": [56.15, 101.63], "Южно-Сахалинск": [46.95, 142.73], "Петропавловск-Камчатский": [53.02, 158.64],
+    "Магадан": [59.56, 150.83], "Абакан": [53.72, 91.44], "Биробиджан": [48.79, 132.92],
+    "Краснокаменск": [50.09, 118.03], "Борзя": [50.38, 116.51], "Забайкальск": [49.64, 117.32],
+    "Нерчинск": [51.98, 116.58], "Балей": [51.58, 116.63], "Петровск-Забайкальский": [51.28, 108.84],
+    "Могоча": [53.73, 119.76], "Шилка": [51.85, 116.03], "Сретенск": [52.24, 117.71],
+    "Хилок": [51.36, 110.46], "Агинское": [51.11, 114.53], "Ясногорск": [50.86, 115.69],
+    "Дарасун": [51.65, 113.97], "Карымское": [51.61, 114.34], "Чернышевск": [52.52, 117.01],
+    "Уссурийск": [43.80, 131.95], "Находка": [42.82, 132.87], "Артем": [43.35, 132.18],
+    "Ангарск": [52.54, 103.88], "Усть-Илимск": [58.00, 102.66], "Усолье-Сибирское": [52.75, 103.64],
+    "Черемхово": [53.15, 103.07], "Шелехов": [52.21, 104.09], "Тайшет": [55.93, 98.00],
+    "Нижнеудинск": [54.90, 99.02], "Тулун": [54.56, 100.57], "Саянск": [54.10, 102.16],
+    "Зима": [53.92, 102.04], "Норильск": [69.35, 88.19], "Ачинск": [56.27, 90.50],
+    "Канск": [56.20, 95.72], "Железногорск": [56.25, 93.53], "Минусинск": [53.71, 91.68],
+    "Зеленогорск": [56.11, 94.59], "Лесосибирск": [58.23, 92.48], "Назарово": [56.00, 90.39],
+    "Кызыл": [51.72, 94.45], "Горно-Алтайск": [51.95, 85.96], "Бийск": [52.54, 85.21],
+    "Рубцовск": [51.50, 81.20], "Прокопьевск": [53.89, 86.71], "Междуреченск": [53.68, 88.07],
+    "Ленинск-Кузнецкий": [54.66, 86.16], "Киселевск": [53.99, 86.64], "Юрга": [55.72, 84.90]
+};
 
-// 1. Добавляем 6 новых услуг (чтобы стало ровно 9)
-const cardsGrid = document.querySelector('.cards');
-if (cardsGrid && cardsGrid.children.length === 3) {
-    const extraServices = [
-        ['❄️', 'Температурный режим', 'Перевозка продуктов, лекарств и цветов в рефрижераторах от -20°C до +15°C.'],
-        ['🏗️', 'Негабаритные грузы', 'Доставка спецтехники, промышленного оборудования и металлоконструкций на тралах.'],
-        ['🏠', 'Квартирные и офисные переезды', 'Бережная перевозка мебели и техники с услугами грузчиков от двери до двери.'],
-        ['🏭', 'Ответственное хранение', 'Сухие и отапливаемые склады класса А во всех крупных терминалах с охраной.'],
-        ['🛒', 'Доставка для маркетплейсов', 'Регулярные поставки товаров на склады Wildberries, Ozon и Яндекс Маркет.'],
-        ['📋', 'Экспедирование и документы', 'Полное сопровождение груза, оформление накладных и возврат документов.']
-    ];
-    extraServices.forEach(([icon, title, desc]) => {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.innerHTML = `<div class="icon">${icon}</div><h3>${title}</h3><p>${desc}</p>`;
-        cardsGrid.appendChild(card);
+document.addEventListener("DOMContentLoaded", () => {
+    const fSel = document.getElementById("c-from");
+    const tSel = document.getElementById("c-to");
+    const weightEl = document.getElementById("weight");
+    const tariffEl = document.getElementById("tariff");
+
+    // Заполняем списки городов
+    Object.keys(cities).sort().forEach(city => {
+        fSel.add(new Option(city, city, false, city === "Чита"));
+        tSel.add(new Option(city, city, false, city === "Москва"));
     });
-}
 
-// 2. Добавляем поле ввода телефона перед кнопкой заявки
-const orderBtn = document.getElementById('order-btn');
-if (orderBtn && !document.getElementById('client-phone')) {
-    const phoneWrap = document.createElement('div');
-    phoneWrap.className = 'form-group';
-    phoneWrap.style.marginTop = '15px';
-    phoneWrap.innerHTML = '<input type="tel" id="client-phone" placeholder="Ваш телефон: +7 (999) 000-00-00">';
-    orderBtn.parentNode.insertBefore(phoneWrap, orderBtn);
-}
+    // Инициализируем карту
+    let map = null, layer = null;
+    if (window.L) {
+        map = L.map("real-map").setView([58.0, 95.0], 3);
+        L.tileLayer("https://{s}://{z}/{x}/{y}{r}.png", {
+            attribution: "© OpenStreetMap"
+        }).addTo(map);
+        layer = L.layerGroup().addTo(map);
+    }
 
-// 3. Поиск по ВСЕМ городам России (1100+ городов)
-const popularCities = [
-    "Москва", "Санкт-Петербург", "Чита", "Иркутск", "Новосибирск", "Владивосток",
-    "Хабаровск", "Красноярск", "Екатеринбург", "Казань", "Нижний Новгород",
-    "Челябинск", "Самара", "Омск", "Ростов-на-Дону", "Уфа", "Пермь", "Воронеж",
-    "Волгоград", "Краснодар", "Сочи", "Тюмень", "Барнаул", "Улан-Удэ", "Якутск",
-    "Благовещенск", "Южно-Сахалинск", "Петропавловск-Камчатский", "Магадан", "Калининград"
-];
+    function update() {
+        const c1 = fSel.value;
+        const c2 = tSel.value;
+        const p1 = cities[c1];
+        const p2 = cities[c2];
+        const w = Math.max(1, Number(weightEl.value) || 1);
+        const mult = Number(tariffEl.value) || 1;
 
-const datalist = document.createElement('datalist');
-datalist.id = 'russia-cities-list';
-popularCities.forEach(c => {
-    const opt = document.createElement('option');
-    opt.value = c;
-    datalist.appendChild(opt);
-});
-document.body.appendChild(datalist);
+        document.getElementById("r-route").textContent = `${c1} → ${c2}`;
 
-function convertSelectToCityInput(id, defaultVal) {
-    const oldEl = document.getElementById(id);
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.id = id;
-    input.value = defaultVal;
-    input.setAttribute('list', 'russia-cities-list');
-    input.placeholder = 'Введите любой город России...';
-    oldEl.parentNode.replaceChild(input, oldEl);
-    return input;
-}
+        if (c1 === c2) {
+            document.getElementById("r-dist").textContent = "По городу";
+            document.getElementById("r-days").textContent = "1 дн.";
+            document.getElementById("r-price").textContent = Math.round((600 + w * 15) * mult).toLocaleString("ru-RU") + " ₽";
+        } else {
+            const R = 6371;
+            const dLat = (p2[0] - p1[0]) * Math.PI / 180;
+            const dLon = (p2[1] - p1[1]) * Math.PI / 180;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(p1[0] * Math.PI / 180) * Math.cos(p2[0] * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+            const dist = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25);
+            const speed = mult === 1.7 ? 1400 : (mult === 0.9 ? 600 : 750);
+            const dMin = Math.max(1, Math.ceil(dist / speed));
+            const price = Math.round((900 + dist * 0.48 * Math.pow(w, 0.75)) * mult);
 
-const cityFromEl = convertSelectToCityInput('city-from', 'Чита');
-const cityToEl   = convertSelectToCityInput('city-to', 'Москва');
-const weightEl   = document.getElementById('weight');
-const tariffEl   = document.getElementById('tariff');
-const phoneEl    = document.getElementById('client-phone');
-
-const resDistanceEl = document.getElementById('res-distance');
-const resDaysEl     = document.getElementById('res-days');
-const resPriceEl    = document.getElementById('res-price');
-const orderMsg      = document.getElementById('order-msg');
-
-// 4. 10 тарифов перевозки (коэффициент цены и скорость км/сутки)
-const tariffsData = {
-    standard:   { name: '🚛 Авто — Стандарт (сборный груз)', mult: 1.0,  speed: 700 },
-    rail:       { name: '🚆 ЖД — Контейнерная перевозка (выгодно ×0.85)', mult: 0.85, speed: 550 },
-    avia:       { name: '✈️ Авиа — Срочный грузовой рейс (×2.5)', mult: 2.5,  speed: 3500 },
-    express:    { name: '⚡ Авто — Экспресс-доставка 2 водителя (×1.6)', mult: 1.6,  speed: 1100 },
-    fragile:    { name: '🛡️ Хрупкий груз (+жесткая обрешетка ×1.3)', mult: 1.3,  speed: 650 },
-    ref:        { name: '❄️ Рефрижератор (температурный режим ×1.45)', mult: 1.45, speed: 650 },
-    dedicated:  { name: '🚚 Выделенная еврофура 20т (прямой рейс ×1.8)', mult: 1.8,  speed: 800 },
-    oversize:   { name: '🏗️ Негабарит / спецтехника на трале (×2.1)', mult: 2.1,  speed: 450 },
-    courier:    { name: '📦 Курьерская доставка до двери (×1.25)', mult: 1.25, speed: 700 },
-    multimodal: { name: '🚢 Мультимодальная (ЖД + море / паром ×1.15)', mult: 1.15, speed: 400 }
-};
-
-tariffEl.innerHTML = '';
-Object.entries(tariffsData).forEach(([key, info]) => {
-    tariffEl.add(new Option(info.name, key));
-});
-
-const coordsCache = {
-    "Чита": [52.0336, 113.5010],
-    "Москва": [55.7558, 37.6173],
-    "Владивосток": [43.1155, 131.8855],
-    "Хабаровск": [48.4802, 135.0719],
-    "Иркутск": [52.2870, 104.2810],
-    "Новосибирск": [55.0084, 82.9357],
-    "Санкт-Петербург": [59.9343, 30.3351]
-};
-
-async function getCityCoords(cityName) {
-    const cleanName = cityName.trim();
-    if (!cleanName) return null;
-    if (coordsCache[cleanName]) return coordsCache[cleanName];
-
-    try {
-        const url = `https://openstreetmap.org{encodeURIComponent(cleanName)}`;
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data && data.length > 0) {
-            const pair = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
-            coordsCache[cleanName] = pair;
-            return pair;
+            document.getElementById("r-dist").textContent = dist.toLocaleString("ru-RU") + " км";
+            document.getElementById("r-days").textContent = `${dMin}–${dMin + 2} дн.`;
+            document.getElementById("r-price").textContent = price.toLocaleString("ru-RU") + " ₽";
         }
-    } catch (e) {
-        console.error(e);
-    }
-    return null;
-}
+        document.getElementById("order-msg").textContent = "";
 
-let map = null, markerFrom = null, markerTo = null, routeLine = null;
-let currentPrice = 0, currentDist = 0;
-
-function calcDistanceKm(p1, p2) {
-    if (p1[0] === p2[0] && p1[1] === p2[1]) return 40;
-    const R = 6371;
-    const dLat = (p2[0] - p1[0]) * Math.PI / 180;
-    const dLon = (p2[1] - p1[1]) * Math.PI / 180;
-    const a = Math.sin(dLat / 2) ** 2 +
-              Math.cos(p1[0] * Math.PI / 180) * Math.cos(p2[0] * Math.PI / 180) *
-              Math.sin(dLon / 2) ** 2;
-    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.22);
-}
-
-async function calculateDelivery() {
-    const fromName = cityFromEl.value.trim();
-    const toName   = cityToEl.value.trim();
-    let weight = parseFloat(weightEl.value);
-    if (isNaN(weight) || weight < 1) weight = 1;
-
-    if (!fromName || !toName) return;
-
-    resDistanceEl.textContent = 'поиск...';
-    const [p1, p2] = await Promise.all([getCityCoords(fromName), getCityCoords(toName)]);
-
-    if (!p1 || !p2) {
-        resDistanceEl.textContent = 'Город не найден';
-        resDaysEl.textContent = '—';
-        resPriceEl.textContent = '0 ₽';
-        return;
-    }
-
-    currentDist = (fromName.toLowerCase() === toName.toLowerCase()) ? 40 : calcDistanceKm(p1, p2);
-    const selectedTariff = tariffsData[tariffEl.value] || tariffsData.standard;
-    currentPrice = Math.round((450 + currentDist * weight * 0.12) * selectedTariff.mult);
-
-    const minDays = Math.max(1, Math.ceil(currentDist / selectedTariff.speed));
-    const maxDays = minDays + (tariffEl.value === 'avia' ? 1 : 2);
-
-    resDistanceEl.textContent = currentDist.toLocaleString('ru-RU') + ' км';
-    resDaysEl.textContent = (currentDist <= 40) ? '1 день (по городу)' : `${minDays}–${maxDays} дн.`;
-    resPriceEl.textContent = currentPrice.toLocaleString('ru-RU') + ' ₽';
-    orderMsg.textContent = '';
-
-    if (map && typeof L !== 'undefined') {
-        if (markerFrom) map.removeLayer(markerFrom);
-        if (markerTo) map.removeLayer(markerTo);
-        if (routeLine) map.removeLayer(routeLine);
-
-        markerFrom = L.marker(p1).addTo(map).bindPopup(`<b>Отправление:</b> ${fromName}`).openPopup();
-        markerTo = L.marker(p2).addTo(map).bindPopup(`<b>Назначение:</b> ${toName}`);
-        routeLine = L.polyline([p1, p2], { color: '#ff7a00', weight: 4 }).addTo(map);
-    }
-}
-
-let typingTimer;
-function handleCityInput() {
-    clearTimeout(typingTimer);
-    typingTimer = setTimeout(calculateDelivery, 600);
-}
-
-cityFromEl.addEventListener('input', handleCityInput);
-cityToEl.addEventListener('input', handleCityInput);
-weightEl.addEventListener('input', calculateDelivery);
-tariffEl.addEventListener('change', calculateDelivery);
-
-orderBtn.addEventListener('click', async () => {
-    const phone = phoneEl ? phoneEl.value.trim() : '';
-    if (!phone) {
-        orderMsg.style.color = '#ff7a00';
-        orderMsg.textContent = '⚠️ Укажите ваш телефон для связи!';
-        return;
-    }
-
-    const track = Math.floor(10000 + Math.random() * 90000);
-    const tariffText = tariffEl.options[tariffEl.selectedIndex].text;
-    const text = `🚚 Новая заявка #${track} с сайта ГрузоПуть!\n\n` +
-                 `📍 Маршрут: ${cityFromEl.value} — ${cityToEl.value} (${currentDist} км)\n` +
-                 `⚖️ Вес: ${weightEl.value} кг\n` +
-                 `📦 Тариф: ${tariffText}\n` +
-                 `💰 Стоимость: ${currentPrice.toLocaleString('ru-RU')} ₽\n` +
-                 `📞 Телефон клиента: ${phone}`;
-
-    orderBtn.disabled = true;
-    orderBtn.textContent = 'Отправка...';
-
-    try {
-        if (TG_BOT_TOKEN !== 'ВСТАВЬ_СЮДА_ТОКЕН_БОТА') {
-            const tgUrl = 'https://api.' + `telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
-            await fetch(tgUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text })
-            });
+        if (map && layer) {
+            layer.clearLayers();
+            L.marker(p1).bindPopup(`Отправление: <b>${c1}</b>`).addTo(layer);
+            L.marker(p2).bindPopup(`Назначение: <b>${c2}</b>`).addTo(layer);
+            if (c1 === c2) {
+                map.setView(p1, 9);
+            } else {
+                const line = L.polyline([p1, p2], { color: "#f97316", weight: 4 }).addTo(layer);
+                map.fitBounds(line.getBounds(), { padding: [40, 40] });
+            }
         }
-        orderMsg.style.color = '#4caf50';
-        orderMsg.textContent = `✅ Заявка №${track} принята!`;
-    } catch (e) {
-        orderMsg.style.color = '#4caf50';
-        orderMsg.textContent = `✅ Заявка №${track} оформлена!`;
-    } finally {
-        orderBtn.disabled = false;
-        orderBtn.textContent = 'Оформить заявку';
     }
-});
 
-const mapEl = document.getElementById('real-map');
-if (mapEl) {
+    [fSel, tSel, weightEl, tariffEl].forEach(el => el.addEventListener("input", update));
+    document.getElementById("order-btn").addEventListener("click", () => {
+        document.getElementById("order-msg").textContent = `✅ Заявка ${fSel.value} → ${tSel.value} (${document.getElementById("r-price").textContent}) принята!`;
+    });
+
+    update();
+});
