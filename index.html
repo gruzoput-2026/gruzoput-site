@@ -54,3 +54,62 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:24px;font-size
 </style>
 </head>
 <body>
+  <header><div class="c hw"><div class="logo">🚚 Грузо<span>Путь</span></div>
+<nav><a href="#services">Услуги</a><a href="#tariffs">Тарифы</a><a href="#calculator">Калькулятор</a><a href="#map">Карта</a><a href="#contacts" class="btn" style="padding:8px 16px">Контакты</a></nav></div></header>
+
+<div class="hero"><div class="c"><h1>Грузоперевозки по всей России</h1><p>Доставка в 148 городов РФ от Калининграда до Владивостока. Рассчитайте стоимость и маршрут на карте за 5 секунд.</p><a href="#calculator" class="btn">Рассчитать стоимость</a></div></div>
+
+<section id="services" class="c"><h2>Наши услуги</h2><p class="sub">Полный комплекс транспортно-логистических решений по всей стране</p><div class="grid-9">
+<div class="service-card"><div class="service-icon">📦</div><h3>1. Сборные грузы</h3><p>От 1 кг в составе попутных фур по РФ.</p></div>
+<div class="service-card"><div class="service-icon">🚛</div><h3>2. Выделенный транспорт</h3><p>Отдельные машины от 1,5 до 20 тонн.</p></div>
+<div class="service-card"><div class="service-icon">⚡</div><h3>3. Экспресс-доставка</h3><p>Ускоренная отправка срочных грузов.</p></div>
+<div class="service-card"><div class="service-icon">🚂</div><h3>4. ЖД перевозки</h3><p>Контейнерные и вагонные отправки.</p></div>
+<div class="service-card"><div class="service-icon">✈️</div><h3>5. Авиадоставка</h3><p>Быстрая доставка в аэропорты РФ.</p></div>
+<div class="service-card"><div class="service-icon">❄️</div><h3>6. Рефрижераторы</h3><p>Терморежим от -20°C до +15°C.</p></div>
+<div class="service-card"><div class="service-icon">🏗️</div><h3>7. Негабаритные грузы</h3><p>Спецтехника и станки на тралах.</p></div>
+<div class="service-card"><div class="service-icon">🛡️</div><h3>8. Страхование и упаковка</h3><p>Жесткая обрешетка и пломбирование.</p></div>
+<div class="service-card"><div class="service-icon">🏬</div><h3>9. Складское хранение</h3><p>Хранение и кросс-докинг на терминалах.</p></div>
+</div></section>
+
+<section id="tariffs" class="tariffs-sec"><div class="c"><h2>Тарифы перевозок</h2><p class="sub">Нажмите на любой тариф, чтобы сразу перейти к расчету по нему</p><div class="grid-6">
+<div class="tariff-card" data-tariff="0.85"><h3>Эконом</h3><div class="t-price">× 0.85</div><p>Сборная отправка по минимальной цене.</p></div>
+<div class="tariff-card" data-tariff="0.9"><h3>ЖД перевозки</h3><div class="t-price">× 0.9</div><p>Контейнер / вагон на дальние расстояния.</p></div>
+<div class="tariff-card active" data-tariff="1"><h3>Стандарт ★</h3><div class="t-price">× 1.0</div><p>Ежедневные авторейсы с GPS-контролем.</p></div>
+<div class="tariff-card" data-tariff="1.3"><h3>Хрупкий груз</h3><div class="t-price">× 1.3</div><p>Жесткая обрешетка + запрет штабеля.</p></div>
+<div class="tariff-card" data-tariff="1.45"><h3>Рефрижератор</h3><div class="t-price">× 1.45</div><p>Поддержание заданной температуры.</p></div>
+<div class="tariff-card" data-tariff="1.7"><h3>Экспресс / Авиа</h3><div class="t-price">× 1.7</div><p>Максимальная скорость доставки.</p></div>
+</div></div></section>
+
+<section id="calculator" class="calc"><div class="c"><h2>Калькулятор стоимости доставки</h2><div class="cb">
+<div>
+<div class="fg"><label>Город отправления:</label><select id="c-from"></select></div>
+<div class="fg"><label>Город назначения:</label><select id="c-to"></select></div>
+<div class="fg"><label>Вес груза (кг):</label><input type="number" id="weight" value="20" min="1"></div>
+<div class="fg"><label>Тариф перевозки:</label><select id="tariff"><option value="0.85">Эконом (×0.85)</option><option value="0.9">ЖД перевозки (×0.9)</option><option value="1" selected>Стандарт (×1.0)</option><option value="1.3">Хрупкий груз (×1.3)</option><option value="1.45">Рефрижератор (×1.45)</option><option value="1.7">Экспресс / Авиа (×1.7)</option></select></div>
+</div>
+<div class="rb">
+<div class="rr"><span>Маршрут:</span><strong id="r-route">Чита → Москва</strong></div>
+<div class="rr"><span>Расстояние:</span><strong id="r-dist">0 км</strong></div>
+<div class="rr"><span>Срок доставки:</span><strong id="r-days">0 дн.</strong></div>
+<div class="rt"><span>Итого к оплате:</span><strong id="r-price">0 ₽</strong></div>
+<input type="tel" id="phone" placeholder="Ваш телефон для заявки (+7...)" style="width:100%;padding:12px;border-radius:8px;border:none;font-size:15px;margin-bottom:12px">
+<button id="order-btn" class="btn" style="width:100%">Оформить заявку</button>
+<div id="order-msg" style="margin-top:12px;color:#4ade80;font-size:14px;text-align:center"></div>
+</div></div></div></section>
+
+<section id="map" class="c"><h2>Карта маршрутов по России</h2><div id="real-map"></div></section>
+
+<section id="contacts" class="c" style="padding-top:0"><h2>Контакты</h2><div class="cg">
+<div class="c-card"><h3>📞 Телефон</h3><p>8 (800) 555-35-35</p></div>
+<div class="c-card"><h3>✉️ Почта</h3><p>info@gruzoput.ru</p></div>
+<div class="c-card"><h3>🏢 Адрес терминала</h3><p>г. Чита, ул. Полины Осипенко (ЧПТК)</p></div>
+</div></section>
+
+<footer>© 2026 ГрузоПуть — Транспортная компания по всей России.</footer>
+
+<script>
+document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?lang=ru_RU"></scr'+'ipt>');
+</script>
+<script src="script.js"></script>
+</body>
+</html>
