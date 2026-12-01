@@ -64,10 +64,10 @@
         calc();
     });
 
-    let map = null, layer = null;
+       let map = null, layer = null;
     if (typeof L !== "undefined") {
         map = L.map("real-map").setView(L.latLng(58, 95), 3);
-        L.tileLayer("https://openstreetmap.org{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+        L.tileLayer("https://cartocdn.com{z}/{x}/{y}.png", { attribution: "© CARTO" }).addTo(map);
         layer = L.layerGroup().addTo(map);
         setTimeout(() => { map.invalidateSize(); }, 300);
     }
@@ -108,7 +108,8 @@
         }
     }
 
-    fSel.onchange = calc; tSel.onchange = calc;
+    fSel.onchange = calc;
+    tSel.onchange = calc;
     document.getElementById("weight").oninput = calc;
     document.getElementById("order-btn").onclick = function() {
         const phone = document.getElementById("phone").value.trim() || "не указан";
@@ -117,3 +118,4 @@
 
     calc();
 })();
+
