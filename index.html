@@ -6,48 +6,38 @@
 <title>ГрузоПуть — Грузоперевозки по России</title>
 <link rel="stylesheet" href="https://unpkg.com" />
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
 html{scroll-behavior:smooth}
 body{background:#f4f6f9;color:#1e293b;line-height:1.6}
 .c{max-width:1160px;margin:0 auto;padding:0 20px}
 h2{text-align:center;font-size:30px;margin-bottom:10px;color:#0f172a}
 .sub{text-align:center;color:#64748b;margin-bottom:35px;font-size:16px}
-
 header{background:#0f172a;color:#fff;padding:15px 0;position:sticky;top:0;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .hw{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .logo{font-size:24px;font-weight:800}.logo span{color:#f97316}
 nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-nav a{color:#cbd5e1;text-decoration:none;font-size:15px;font-weight:500;transition:color .2s}
-nav a:hover{color:#f97316}
-.btn{background:#f97316;color:#fff;padding:12px 26px;border:none;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;transition:all .2s}
+nav a{color:#cbd5e1;text-decoration:none;font-size:15px;font-weight:500}nav a:hover{color:#f97316}
+.btn{background:#f97316;color:#fff;padding:12px 26px;border:none;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;text-align:center;transition:.2s}
 .btn:hover{background:#ea580c;transform:translateY(-2px)}
-
-.hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#334155 100%);color:#fff;text-align:center;padding:75px 20px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;text-align:center;padding:70px 20px}
 .hero h1{font-size:36px;margin-bottom:14px;font-weight:800}
 .hero p{color:#cbd5e1;max-width:620px;margin:0 auto 26px;font-size:18px}
 section{padding:60px 0}
-
-/* Красивые карточки услуг */
 .grid-9{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.service-card{background:#fff;padding:30px 24px;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.05);text-align:center;border:1px solid #e2e8f0;transition:all .25s ease}
+.service-card{background:#fff;padding:30px 24px;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.05);text-align:center;border:1px solid #e2e8f0;transition:.25s}
 .service-card:hover{transform:translateY(-6px);box-shadow:0 12px 25px rgba(249,115,22,.15);border-color:#f97316}
-.service-icon{font-size:44px;margin-bottom:14px;display:inline-block}
+.service-icon{font-size:44px;margin-bottom:14px}
 .service-card h3{font-size:19px;margin-bottom:10px;color:#0f172a}
 .service-card p{font-size:14px;color:#475569}
-
-/* Кликабельные карточки тарифов */
 .tariffs-sec{background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
 .grid-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px}
-.tariff-card{background:#f8fafc;padding:22px 16px;border-radius:14px;border:2px solid #cbd5e1;text-align:center;cursor:pointer;transition:all .25s ease;display:flex;flex-direction:column;justify-content:space-between}
+.tariff-card{background:#f8fafc;padding:22px 16px;border-radius:14px;border:2px solid #cbd5e1;text-align:center;cursor:pointer;transition:.25s;display:flex;flex-direction:column;justify-content:space-between}
 .tariff-card:hover{transform:translateY(-6px);border-color:#f97316;background:#fff;box-shadow:0 12px 24px rgba(249,115,22,.18)}
-.tariff-card.active{background:#0f172a;color:#fff;border-color:#f97316;box-shadow:0 12px 24px rgba(15,23,42,.25)}
+.tariff-card.active{background:#0f172a;color:#fff;border-color:#f97316}
 .tariff-card.active p{color:#cbd5e1}
-.tariff-card h3{font-size:17px;margin-bottom:6px}
 .t-price{font-size:22px;font-weight:800;color:#f97316;margin:8px 0}
 .tariff-card p{font-size:13px;color:#475569;margin-bottom:14px}
-.t-badge{font-size:12px;font-weight:700;color:#f97316;text-transform:uppercase;letter-spacing:.5px}
-
-/* Калькулятор */
+.t-badge{font-size:12px;font-weight:700;color:#f97316;text-transform:uppercase}
 .calc{background:#e2e8f0}
 .cb{background:#fff;border-radius:16px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:28px;box-shadow:0 10px 25px rgba(0,0,0,.07)}
 @media(max-width:768px){.cb{grid-template-columns:1fr}}
@@ -58,9 +48,9 @@ section{padding:60px 0}
 .rr strong{color:#fff}
 .rt{display:flex;justify-content:space-between;align-items:center;margin:14px 0 18px;font-size:19px}
 .rt strong{font-size:28px;color:#f97316}
-#real-map{width:100%;height:450px;border-radius:14px;border:3px solid #0f172a;background:#cbd5e1;z-index:1}
+#real-map{width:100%;height:450px;border-radius:14px;border:3px solid #0f172a;background:#cbd5e1}
 .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.c-card{background:#fff;padding:24px;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.c-card{background:#fff;padding:24px;border-radius:12px;border:1px solid #e2e8f0}
 footer{background:#0f172a;color:#94a3b8;text-align:center;padding:24px;font-size:14px;margin-top:40px}
 </style>
 </head>
@@ -69,56 +59,28 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:24px;font-size
 <header><div class="c hw"><div class="logo">🚚 Грузо<span>Путь</span></div>
 <nav><a href="#services">Услуги</a><a href="#tariffs">Тарифы</a><a href="#calculator">Калькулятор</a><a href="#map">Карта</a><a href="#contacts" class="btn" style="padding:8px 16px">Контакты</a></nav></div></header>
 
-<div class="hero"><div class="c"><h1>Грузоперевозки по всей России</h1><p>Доставка в 148 городов РФ от Калининграда до Владивостока. Рассчитайте точную стоимость и посмотрите маршрут на карте за 5 секунд.</p><a href="#calculator" class="btn">Рассчитать стоимость</a></div></div>
+<div class="hero"><div class="c"><h1>Грузоперевозки по всей России</h1><p>Доставка в 148 городов РФ от Калининграда до Владивостока. Рассчитайте стоимость и маршрут на карте за 5 секунд.</p><a href="#calculator" class="btn">Рассчитать стоимость</a></div></div>
 
-<section id="services" class="c">
-    <h2>Наши услуги</h2>
-    <p class="sub">Полный комплекс транспортно-логистических решений по всей стране</p>
-    <div class="grid-9">
-        <div class="service-card"><div class="service-icon">📦</div><h3>1. Сборные грузы</h3><p>От 1 кг в составе попутных фур по РФ.</p></div>
-        <div class="service-card"><div class="service-icon">🚛</div><h3>2. Выделенный транспорт</h3><p>Отдельные машины от 1,5 до 20 тонн.</p></div>
-        <div class="service-card"><div class="service-icon">⚡</div><h3>3. Экспресс-доставка</h3><p>Ускоренная отправка срочных грузов.</p></div>
-        <div class="service-card"><div class="service-icon">🚂</div><h3>4. ЖД перевозки</h3><p>Контейнерные и вагонные отправки.</p></div>
-        <div class="service-card"><div class="service-icon">✈️</div><h3>5. Авиадоставка</h3><p>Быстрая доставка в аэропорты РФ.</p></div>
-        <div class="service-card"><div class="service-icon">❄️</div><h3>6. Рефрижераторы</h3><p>Терморежим от -20°C до +15°C.</p></div>
-        <div class="service-card"><div class="service-icon">🏗️</div><h3>7. Негабаритные грузы</h3><p>Спецтехника и станки на тралах.</p></div>
-        <div class="service-card"><div class="service-icon">🛡️</div><h3>8. Страхование и упаковка</h3><p>Жесткая обрешетка и пломбирование.</p></div>
-        <div class="service-card"><div class="service-icon">🏬</div><h3>9. Складское хранение</h3><p>Хранение и кросс-докинг на терминалах.</p></div>
-    </div>
-</section>
+<section id="services" class="c"><h2>Наши услуги</h2><p class="sub">Полный комплекс транспортно-логистических решений по всей стране</p><div class="grid-9">
+<div class="service-card"><div class="service-icon">📦</div><h3>1. Сборные грузы</h3><p>От 1 кг в составе попутных фур по РФ.</p></div>
+<div class="service-card"><div class="service-icon">🚛</div><h3>2. Выделенный транспорт</h3><p>Отдельные машины от 1,5 до 20 тонн.</p></div>
+<div class="service-card"><div class="service-icon">⚡</div><h3>3. Экспресс-доставка</h3><p>Ускоренная отправка срочных грузов.</p></div>
+<div class="service-card"><div class="service-icon">🚂</div><h3>4. ЖД перевозки</h3><p>Контейнерные и вагонные отправки.</p></div>
+<div class="service-card"><div class="service-icon">✈️</div><h3>5. Авиадоставка</h3><p>Быстрая доставка в аэропорты РФ.</p></div>
+<div class="service-card"><div class="service-icon">❄️</div><h3>6. Рефрижераторы</h3><p>Терморежим от -20°C до +15°C.</p></div>
+<div class="service-card"><div class="service-icon">🏗️</div><h3>7. Негабаритные грузы</h3><p>Спецтехника и станки на тралах.</p></div>
+<div class="service-card"><div class="service-icon">🛡️</div><h3>8. Страхование и упаковка</h3><p>Жесткая обрешетка и пломбирование.</p></div>
+<div class="service-card"><div class="service-icon">🏬</div><h3>9. Складское хранение</h3><p>Хранение и кросс-докинг на терминалах.</p></div>
+</div></section>
 
-<section id="tariffs" class="tariffs-sec">
-    <div class="c">
-        <h2>Тарифы перевозок</h2>
-        <p class="sub">Нажмите на любой тариф, чтобы сразу перейти к расчету по нему</p>
-        <div class="grid-6">
-            <div class="tariff-card" data-tariff="0.85">
-                <div><h3>Эконом</h3><div class="t-price">× 0.85</div><p>Сборная отправка по минимальной цене.</p></div>
-                <span class="t-badge">Выбрать тариф →</span>
-            </div>
-            <div class="tariff-card" data-tariff="0.9">
-                <div><h3>ЖД перевозки</h3><div class="t-price">× 0.9</div><p>Контейнер / вагон на дальние расстояния.</p></div>
-                <span class="t-badge">Выбрать тариф →</span>
-            </div>
-            <div class="tariff-card active" data-tariff="1">
-                <div><h3>Стандарт ★</h3><div class="t-price">× 1.0</div><p>Ежедневные авторейсы с GPS-контролем.</p></div>
-                <span class="t-badge">Выбрать тариф →</span>
-            </div>
-            <div class="tariff-card" data-tariff="1.3">
-                <div><h3>Хрупкий груз</h3><div class="t-price">× 1.3</div><p>Жесткая обрешетка + запрет штабеля.</p></div>
-                <span class="t-badge">Выбрать тариф →</span>
-            </div>
-            <div class="tariff-card" data-tariff="1.45">
-                <div><h3>Рефрижератор</h3><div class="t-price">× 1.45</div><p>Поддержание заданной температуры.</p></div>
-                <span class="t-badge">Выбрать тариф →</span>
-            </div>
-            <div class="tariff-card" data-tariff="1.7">
-                <div><h3>Экспресс / Авиа</h3><div class="t-price">× 1.7</div><p>Максимальная скорость доставки.</p></div>
-                <span class="t-badge">Выбрать тариф →</span>
-            </div>
-        </div>
-    </div>
-</section>
+<section id="tariffs" class="tariffs-sec"><div class="c"><h2>Тарифы перевозок</h2><p class="sub">Нажмите на любой тариф, чтобы сразу перейти к расчету по нему</p><div class="grid-6">
+<div class="tariff-card" data-tariff="0.85"><div><h3>Эконом</h3><div class="t-price">× 0.85</div><p>Сборная отправка по минимальной цене.</p></div><span class="t-badge">Выбрать тариф →</span></div>
+<div class="tariff-card" data-tariff="0.9"><div><h3>ЖД перевозки</h3><div class="t-price">× 0.9</div><p>Контейнер / вагон на дальние расстояния.</p></div><span class="t-badge">Выбрать тариф →</span></div>
+<div class="tariff-card active" data-tariff="1"><div><h3>Стандарт ★</h3><div class="t-price">× 1.0</div><p>Ежедневные авторейсы с GPS-контролем.</p></div><span class="t-badge">Выбрать тариф →</span></div>
+<div class="tariff-card" data-tariff="1.3"><div><h3>Хрупкий груз</h3><div class="t-price">× 1.3</div><p>Жесткая обрешетка + запрет штабеля.</p></div><span class="t-badge">Выбрать тариф →</span></div>
+<div class="tariff-card" data-tariff="1.45"><div><h3>Рефрижератор</h3><div class="t-price">× 1.45</div><p>Поддержание заданной температуры.</p></div><span class="t-badge">Выбрать тариф →</span></div>
+<div class="tariff-card" data-tariff="1.7"><div><h3>Экспресс / Авиа</h3><div class="t-price">× 1.7</div><p>Максимальная скорость доставки.</p></div><span class="t-badge">Выбрать тариф →</span></div>
+</div></div></section>
 
 <section id="calculator" class="calc"><div class="c"><h2>Калькулятор доставки</h2><div class="cb">
 <div>
@@ -147,3 +109,14 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:24px;font-size
 <section id="map" class="c"><h2>Карта маршрутов по России</h2><div id="real-map"></div></section>
 
 <section id="contacts" class="c" style="padding-top:0"><h2>Контакты</h2><div class="cg">
+<div class="c-card"><h3>📞 Телефон</h3><p>8 (800) 555-35-35</p></div>
+<div class="c-card"><h3>✉️ Почта</h3><p>info@gruzoput.ru</p></div>
+<div class="c-card"><h3>🏢 Адрес терминала</h3><p>г. Чита, ул. Полины Осипенко (ЧПТК)</p></div>
+</div></section>
+
+<footer>© 2026 ГрузоПуть — Транспортная компания по всей России.</footer>
+
+<script src="https://unpkg.com"></script>
+<script src="script.js"></script>
+</body>
+</html>
