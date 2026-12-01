@@ -108,8 +108,9 @@ footer{background:#0f172a;color:#94a3b8;text-align:center;padding:24px;font-size
 <footer>© 2026 ГрузоПуть — Транспортная компания по всей России.</footer>
 
 <script>
-document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?lang=ru_RU"></scr'+'ipt>');
+document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a30-6d41-4a07-82fb-cc189225a727&lang=ru_RU"></scr'+'ipt>');
 </script>
+
 <script>
 (function() {
     var raw =
@@ -202,18 +203,28 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?lang=ru_RU"><
         }
         document.getElementById("order-msg").textContent = "";
 
-        if (ymap) {
+               if (ymap) {
             try {
                 ymap.geoObjects.removeAll();
                 var pt1 = [p1.lat, p1.lon], pt2 = [p2.lat, p2.lon];
-                ymap.geoObjects.add(new ymaps.Placemark(pt1, { balloonContent: "Откуда: " + c1 }, { preset: "islands#orangeDotIcon" }));
-                ymap.geoObjects.add(new ymaps.Placemark(pt2, { balloonContent: "Куда: " + c2 }, { preset: "islands#darkBlueDotIcon" }));
                 if (c1 === c2) {
+                    ymap.geoObjects.add(new ymaps.Placemark(pt1, { balloonContent: c1 }, { preset: "islands#orangeDotIcon" }));
                     ymap.setCenter(pt1, 10);
                 } else {
-                    var line = new ymaps.Polyline([pt1, pt2], {}, { strokeColor: "#f97316", strokeWidth: 4 });
-                    ymap.geoObjects.add(line);
-                    ymap.setBounds(line.geometry.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
+                    ymaps.route([pt1, pt2], { mapStateAutoApply: true }).then(function(route) {
+                        route.getPaths().options.set({ strokeColor: "#f97316", strokeWidth: 5, opacity: 0.9 });
+                        ymap.geoObjects.add(route);
+                        var km = Math.round(route.getLength() / 1000);
+                        if (km > 0) document.getElementById("r-dist").textContent = km.toLocaleString("ru-RU") + " км";
+                    }, function() {
+                        ymap.geoObjects.add(new ymaps.Placemark(pt1, { balloonContent: "Откуда: " + c1 }, { preset: "islands#orangeDotIcon" }));
+                        ymap.geoObjects.add(new ymaps.Placemark(pt2, { balloonContent: "Куда: " + c2 }, { preset: "islands#darkBlueDotIcon" }));
+                        var line = new ymaps.Polyline([pt1, pt2], {}, { strokeColor: "#f97316", strokeWidth: 4 });
+                        ymap.geoObjects.add(line);
+                        ymap.setBounds(line.geometry.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
+                    });
+                
+
                 }
             } catch (e) {}
         }
