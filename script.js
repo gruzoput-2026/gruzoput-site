@@ -64,13 +64,9 @@
         calc();
     });
 
-       let map = null, layer = null;
-    if (typeof L !== "undefined") {
-        map = L.map("real-map").setView(L.latLng(58, 95), 3);
-        L.tileLayer("https://cartocdn.com{z}/{x}/{y}.png", { attribution: "© CARTO" }).addTo(map);
-        layer = L.layerGroup().addTo(map);
-        setTimeout(() => { map.invalidateSize(); }, 300);
-    }
+          const mapBox = document.getElementById("real-map");
+    mapBox.innerHTML = '<iframe id="ymap-frame" style="width:100%;height:100%;border:0;border-radius:12px;" allowfullscreen></iframe>';
+    const yFrame = document.getElementById("ymap-frame");
 
     function calc() {
         const c1 = fSel.value, c2 = tSel.value;
@@ -83,6 +79,7 @@
             document.getElementById("r-dist").textContent = "По городу";
             document.getElementById("r-days").textContent = "1 дн.";
             document.getElementById("r-price").textContent = Math.round((600 + w * 15) * m).toLocaleString("ru-RU") + " ₽";
+            yFrame.src = `https://yandex.ru{p1.lon}%2C${p1.lat}&z=11&pt=${p1.lon}%2C${p1.lat}%2Cpm2orgm`;
         } else {
             const R = 6371;
             const dLat = (p2.lat - p1.lat) * Math.PI / 180, dLon = (p2.lon - p1.lon) * Math.PI / 180;
@@ -92,20 +89,9 @@
             document.getElementById("r-dist").textContent = d.toLocaleString("ru-RU") + " км";
             document.getElementById("r-days").textContent = `${dm}–${dm + 2} дн.`;
             document.getElementById("r-price").textContent = Math.round((900 + d * 0.48 * Math.pow(w, 0.75)) * m).toLocaleString("ru-RU") + " ₽";
+            yFrame.src = `https://yandex.ru{p1.lat}%2C${p1.lon}~${p2.lat}%2C${p2.lon}&rtt=auto`;
         }
         document.getElementById("order-msg").textContent = "";
-
-        if (map && layer) {
-            layer.clearLayers();
-            const l1 = L.latLng(p1.lat, p1.lon), l2 = L.latLng(p2.lat, p2.lon);
-            L.marker(l1).bindPopup(c1).addTo(layer);
-            L.marker(l2).bindPopup(c2).addTo(layer);
-            if (c1 === c2) map.setView(l1, 9);
-            else {
-                const line = L.polyline([l1, l2], { color: "#f97316", weight: 4 }).addTo(layer);
-                map.fitBounds(line.getBounds());
-            }
-        }
     }
 
     fSel.onchange = calc;
