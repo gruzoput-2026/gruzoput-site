@@ -64,6 +64,7 @@
         calc();
     });
 
+    // Перевод координат в X, Y для SVG карты России (1000 x 450)
     function toXY(lat, lon) {
         const x = ((lon - 19) / (170 - 19)) * 920 + 40;
         const y = 410 - ((lat - 41) / (72 - 41)) * 370;
@@ -72,6 +73,7 @@
 
     const mapBox = document.getElementById("real-map");
     mapBox.style.background = "#0f172a";
+    mapBox.style.position = "relative";
 
     function drawMap(c1, c2, p1, p2, dist, price) {
         const pt1 = toXY(p1.lat, p1.lon);
@@ -125,4 +127,3 @@
             document.getElementById("r-price").textContent = priceText;
         } else {
             const R = 6371;
-            const dLat = (p2.lat - p1.lat) * Math.PI / 180, dLon = (p2.lon - p1.lon) * Math.PI / 180;
