@@ -73,13 +73,13 @@
         const p1 = cities[c1], p2 = cities[c2];
         const w = Math.max(1, Number(document.getElementById("weight").value) || 1);
         const m = Number(tariffSel.value) || 1;
-        document.getElementById("r-route").textContent = `${c1} → ${c2}`;
+        document.getElementById("r-route").textContent = c1 + " → " + c2;
 
         if (c1 === c2) {
             document.getElementById("r-dist").textContent = "По городу";
             document.getElementById("r-days").textContent = "1 дн.";
             document.getElementById("r-price").textContent = Math.round((600 + w * 15) * m).toLocaleString("ru-RU") + " ₽";
-            yFrame.src = `https://yandex.ru{p1.lon}%2C${p1.lat}&z=11&pt=${p1.lon}%2C${p1.lat}%2Cpm2orgm`;
+            yFrame.src = "https://yandex.ru" + p1.lon + "," + p1.lat + "&z=11&pt=" + p1.lon + "," + p1.lat + ",pm2orgm";
         } else {
             const R = 6371;
             const dLat = (p2.lat - p1.lat) * Math.PI / 180, dLon = (p2.lon - p1.lon) * Math.PI / 180;
@@ -87,9 +87,9 @@
             const d = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25);
             const dm = Math.max(1, Math.ceil(d / (m === 1.7 ? 1400 : (m === 0.9 ? 600 : 750))));
             document.getElementById("r-dist").textContent = d.toLocaleString("ru-RU") + " км";
-            document.getElementById("r-days").textContent = `${dm}–${dm + 2} дн.`;
+            document.getElementById("r-days").textContent = dm + "–" + (dm + 2) + " дн.";
             document.getElementById("r-price").textContent = Math.round((900 + d * 0.48 * Math.pow(w, 0.75)) * m).toLocaleString("ru-RU") + " ₽";
-            yFrame.src = `https://yandex.ru{p1.lat}%2C${p1.lon}~${p2.lat}%2C${p2.lon}&rtt=auto`;
+            yFrame.src = "https://yandex.ru" + p1.lat + "," + p1.lon + "~" + p2.lat + "," + p2.lon + "&rtt=auto";
         }
         document.getElementById("order-msg").textContent = "";
     }
@@ -99,7 +99,7 @@
     document.getElementById("weight").oninput = calc;
     document.getElementById("order-btn").onclick = function() {
         const phone = document.getElementById("phone").value.trim() || "не указан";
-        document.getElementById("order-msg").textContent = `✅ Заявка ${fSel.value} → ${tSel.value} (${document.getElementById("r-price").textContent}, тел: ${phone}) принята!`;
+        document.getElementById("order-msg").textContent = "✅ Заявка " + fSel.value + " → " + tSel.value + " (" + document.getElementById("r-price").textContent + ", тел: " + phone + ") принята!";
     };
 
     calc();
