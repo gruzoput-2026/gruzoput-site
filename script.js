@@ -64,7 +64,7 @@
         calc();
     });
 
-          const mapBox = document.getElementById("real-map");
+    const mapBox = document.getElementById("real-map");
     mapBox.innerHTML = '<iframe id="ymap-frame" style="width:100%;height:100%;border:0;border-radius:12px;" allowfullscreen></iframe>';
     const yFrame = document.getElementById("ymap-frame");
 
@@ -104,4 +104,3 @@
 
     calc();
 })();
-
