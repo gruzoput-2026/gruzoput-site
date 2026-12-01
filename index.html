@@ -27,10 +27,10 @@
         .card{background:#fff;padding:24px;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 4px 10px rgba(0,0,0,.03)}
         .card h3{margin:8px 0;font-size:18px}.card p{font-size:14px;color:#475569}
         .tariffs{background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
-        .grid-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-        .t-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+        .grid-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px}
+        .t-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
         .t-card.hit{background:#0f172a;color:#fff;border-color:#f97316}
-        .t-price{font-size:22px;font-weight:800;color:#f97316;margin:10px 0}
+        .t-price{font-size:21px;font-weight:800;color:#f97316;margin:8px 0}
         .t-card ul{list-style:none;font-size:13px;margin-bottom:15px}
         .t-card li{margin-bottom:6px}
         .calc-sec{background:#e2e8f0}
@@ -45,7 +45,7 @@
         .res-tot{display:flex;justify-content:space-between;align-items:center;margin:15px 0 20px;font-size:19px}
         .res-tot strong{font-size:28px;color:#f97316}
         #order-msg{margin-top:12px;color:#4ade80;font-size:14px;text-align:center}
-        #real-map{width:100%;height:450px;border-radius:14px;border:3px solid #0f172a}
+        #real-map{width:100%;height:460px;border-radius:14px;border:3px solid #0f172a;background:#0f172a}
         .contacts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;background:#fff;padding:30px;border-radius:14px;border:1px solid #e2e8f0}
         footer{background:#0f172a;color:#94a3b8;text-align:center;padding:25px 0;font-size:14px}
     </style>
@@ -93,9 +93,10 @@
     <div class="container">
         <h2>Тарифы перевозок</h2>
         <p class="sub">Выберите подходящий тариф для вашего груза</p>
-        <div class="grid-5">
+        <div class="grid-6">
             <div class="t-card"><div><h3>Эконом</h3><div class="t-price">× 0.85</div><ul><li>✓ Сборная отправка</li><li>✓ Минимальная цена</li></ul></div><a href="#calculator" class="btn" style="text-align:center;padding:8px">Выбрать</a></div>
-            <div class="t-card hit"><div><h3>Стандарт ★</h3><div class="t-price">× 1.0</div><ul><li>✓ Ежедневные рейсы</li><li>✓ GPS-контроль груза</li></ul></div><a href="#calculator" class="btn" style="text-align:center;padding:8px">Выбрать</a></div>
+            <div class="t-card"><div><h3>ЖД перевозки</h3><div class="t-price">× 0.9</div><ul><li>✓ Контейнер / вагон</li><li>✓ Выгодно на дальние км</li></ul></div><a href="#calculator" class="btn" style="text-align:center;padding:8px">Выбрать</a></div>
+            <div class="t-card hit"><div><h3>Стандарт ★</h3><div class="t-price">× 1.0</div><ul><li>✓ Ежедневные авторейсы</li><li>✓ GPS-контроль груза</li></ul></div><a href="#calculator" class="btn" style="text-align:center;padding:8px">Выбрать</a></div>
             <div class="t-card"><div><h3>Хрупкий</h3><div class="t-price">× 1.3</div><ul><li>✓ Жесткая обрешетка</li><li>✓ Запрет штабеля</li></ul></div><a href="#calculator" class="btn" style="text-align:center;padding:8px">Выбрать</a></div>
             <div class="t-card"><div><h3>Рефрижератор</h3><div class="t-price">× 1.45</div><ul><li>✓ Терморежим -20...+15</li><li>✓ Термописец в пути</li></ul></div><a href="#calculator" class="btn" style="text-align:center;padding:8px">Выбрать</a></div>
             <div class="t-card"><div><h3>Экспресс</h3><div class="t-price">× 1.7</div><ul><li>✓ Авиа / приоритет</li><li>✓ Максимальная скорость</li></ul></div><a href="#calculator" class="btn" style="text-align:center;padding:8px">Выбрать</a></div>
@@ -115,7 +116,8 @@
                 <div class="fg"><label>Тариф:</label>
                     <select id="tariff">
                         <option value="0.85">Эконом (×0.85)</option>
-                        <option value="1" selected>Стандарт (×1.0)</option>
+                        <option value="0.9">ЖД перевозки (контейнер / вагон ×0.9)</option>
+                        <option value="1" selected>Стандарт (авто ×1.0)</option>
                         <option value="1.3">Хрупкий груз (+обрешетка ×1.3)</option>
                         <option value="1.45">Рефрижератор (×1.45)</option>
                         <option value="1.7">Экспресс / Авиа (×1.7)</option>
@@ -141,13 +143,4 @@
 </section>
 
 <section id="contacts" class="container" style="padding-top:0">
-    <h2>Контакты</h2>
-    <div class="contacts-grid">
-        <div><strong>📞 Телефон (бесплатно по РФ):</strong><p>8 (800) 555-35-35</p></div>
-        <div><strong>✉️ Электронная почта:</strong><p>info@gruzoput.ru</p></div>
-        <div><strong>🏢 Центральный офис и терминал:</strong><p>г. Чита, ул. Логистическая, 14 (Пн–Вс: 08:00–21:00)</p></div>
-    </div>
-</section>
-
-
-    
+\
