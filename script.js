@@ -31,7 +31,7 @@ if (orderBtn && !document.getElementById('client-phone')) {
     orderBtn.parentNode.insertBefore(phoneWrap, orderBtn);
 }
 
-// 3. Превращаем выбор городов в умный поиск по ВСЕМ городам России (1100+ городов)
+// 3. Поиск по ВСЕМ городам России (1100+ городов)
 const popularCities = [
     "Москва", "Санкт-Петербург", "Чита", "Иркутск", "Новосибирск", "Владивосток",
     "Хабаровск", "Красноярск", "Екатеринбург", "Казань", "Нижний Новгород",
@@ -72,9 +72,25 @@ const resDaysEl     = document.getElementById('res-days');
 const resPriceEl    = document.getElementById('res-price');
 const orderMsg      = document.getElementById('order-msg');
 
-const tariffMultipliers = { standard: 1.0, express: 1.6, fragile: 1.3 };
+// 4. 10 тарифов перевозки (коэффициент цены и скорость км/сутки)
+const tariffsData = {
+    standard:   { name: '🚛 Авто — Стандарт (сборный груз)', mult: 1.0,  speed: 700 },
+    rail:       { name: '🚆 ЖД — Контейнерная перевозка (выгодно ×0.85)', mult: 0.85, speed: 550 },
+    avia:       { name: '✈️ Авиа — Срочный грузовой рейс (×2.5)', mult: 2.5,  speed: 3500 },
+    express:    { name: '⚡ Авто — Экспресс-доставка 2 водителя (×1.6)', mult: 1.6,  speed: 1100 },
+    fragile:    { name: '🛡️ Хрупкий груз (+жесткая обрешетка ×1.3)', mult: 1.3,  speed: 650 },
+    ref:        { name: '❄️ Рефрижератор (температурный режим ×1.45)', mult: 1.45, speed: 650 },
+    dedicated:  { name: '🚚 Выделенная еврофура 20т (прямой рейс ×1.8)', mult: 1.8,  speed: 800 },
+    oversize:   { name: '🏗️ Негабарит / спецтехника на трале (×2.1)', mult: 2.1,  speed: 450 },
+    courier:    { name: '📦 Курьерская доставка до двери (×1.25)', mult: 1.25, speed: 700 },
+    multimodal: { name: '🚢 Мультимодальная (ЖД + море / паром ×1.15)', mult: 1.15, speed: 400 }
+};
 
-// Кэш координат + базовые города для мгновенного старта
+tariffEl.innerHTML = '';
+Object.entries(tariffsData).forEach(([key, info]) => {
+    tariffEl.add(new Option(info.name, key));
+});
+
 const coordsCache = {
     "Чита": [52.0336, 113.5010],
     "Москва": [55.7558, 37.6173],
@@ -85,7 +101,6 @@ const coordsCache = {
     "Санкт-Петербург": [59.9343, 30.3351]
 };
 
-// Поиск координат любого города России через OpenStreetMap Nominatim
 async function getCityCoords(cityName) {
     const cleanName = cityName.trim();
     if (!cleanName) return null;
@@ -101,7 +116,7 @@ async function getCityCoords(cityName) {
             return pair;
         }
     } catch (e) {
-        console.error('Ошибка поиска города:', e);
+        console.error(e);
     }
     return null;
 }
@@ -139,18 +154,17 @@ async function calculateDelivery() {
     }
 
     currentDist = (fromName.toLowerCase() === toName.toLowerCase()) ? 40 : calcDistanceKm(p1, p2);
-    currentPrice = Math.round((450 + currentDist * weight * 0.12) * tariffMultipliers[tariffEl.value]);
+    const selectedTariff = tariffsData[tariffEl.value] || tariffsData.standard;
+    currentPrice = Math.round((450 + currentDist * weight * 0.12) * selectedTariff.mult);
 
-    let minDays = Math.max(1, Math.ceil(currentDist / 700));
-    if (tariffEl.value === 'express') minDays = Math.max(1, Math.ceil(minDays * 0.6));
-    const maxDays = minDays + 2;
+    const minDays = Math.max(1, Math.ceil(currentDist / selectedTariff.speed));
+    const maxDays = minDays + (tariffEl.value === 'avia' ? 1 : 2);
 
     resDistanceEl.textContent = currentDist.toLocaleString('ru-RU') + ' км';
     resDaysEl.textContent = (currentDist <= 40) ? '1 день (по городу)' : `${minDays}–${maxDays} дн.`;
     resPriceEl.textContent = currentPrice.toLocaleString('ru-RU') + ' ₽';
     orderMsg.textContent = '';
 
-    // Обновляем маркеры и маршрут на карте России
     if (map && typeof L !== 'undefined') {
         if (markerFrom) map.removeLayer(markerFrom);
         if (markerTo) map.removeLayer(markerTo);
@@ -162,7 +176,6 @@ async function calculateDelivery() {
     }
 }
 
-// Задержка при вводе текста, чтобы не спамить запросами пока человек печатает
 let typingTimer;
 function handleCityInput() {
     clearTimeout(typingTimer);
@@ -214,26 +227,5 @@ orderBtn.addEventListener('click', async () => {
     }
 });
 
-// Загружаем интерактивную карту всей России (Leaflet)
 const mapEl = document.getElementById('real-map');
 if (mapEl) {
-    mapEl.style.height = '450px';
-    const cdnBase = 'https://cdnjs.' + '://cloudflare.com';
-    const cssLink = document.createElement('link');
-    cssLink.rel = 'stylesheet';
-    cssLink.href = cdnBase + 'leaflet.min.css';
-    document.head.appendChild(cssLink);
-
-    const jsScript = document.createElement('script');
-    jsScript.src = cdnBase + 'leaflet.min.js';
-    jsScript.onload = () => {
-        map = L.map('real-map', { minZoom: 2, maxZoom: 12 }).setView([62.0, 95.0], 3);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap'
-        }).addTo(map);
-        calculateDelivery();
-    };
-    document.body.appendChild(jsScript);
-}
-
-calculateDelivery();
