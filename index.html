@@ -285,37 +285,62 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         var FRIEND_ID = "ВСТАВЬТЕ_ID_ДРУГА";
         var phone = document.getElementById("phone").value.trim();
         if (!phone) {
+                document.getElementById("order-btn").onclick = function() {
+        var TARGET_EMAIL = "battaliongaming173@gmail.com";
+
+        var phone = document.getElementById("phone").value.trim();
+        if (!phone) {
             document.getElementById("order-msg").style.color = "#f87171";
             document.getElementById("order-msg").textContent = "⚠️ Введите номер телефона для связи!";
             return;
         }
-        var tInfo = getSelectedTariffs();
-        var text = "🚚 НОВАЯ ЗАЯВКА С САЙТА ГРУЗОПУТЬ\n\n" +
-                   "📍 Маршрут: " + fSel.value + " → " + tSel.value + "\n" +
-                   "📏 Расстояние: " + document.getElementById("r-dist").textContent + "\n" +
-                   "⚖️ Вес груза: " + document.getElementById("weight").value + " кг\n" +
-                   "📦 Типы перевозки: " + tInfo.text + "\n" +
-                   "💰 Итого: " + document.getElementById("r-price").textContent + "\n" +
-                   "📞 Телефон: " + phone;
 
-        fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage", {
+        var btn = document.getElementById("order-btn");
+        btn.disabled = true;
+        btn.textContent = "Отправка...";
+
+        var tInfo = getSelectedTariffs();
+
+        fetch("https://formsubmit.co" + TARGET_EMAIL, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: FRIEND_ID, text: text })
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                _subject: "Новая заявка ГрузоПуть: " + fSel.value + " → " + tSel.value,
+                Маршрут: fSel.value + " → " + tSel.value,
+                Расстояние: document.getElementById("r-dist").textContent,
+                Вес_груза: document.getElementById("weight").value + " кг",
+                Типы_перевозки: tInfo.text,
+                Итоговая_цена: document.getElementById("r-price").textContent,
+                Телефон_клиента: phone
+            })
         }).then(function(res) {
+            btn.disabled = false;
+            btn.textContent = "Оформить заявку";
             if (res.ok) {
                 document.getElementById("order-msg").style.color = "#4ade80";
-                document.getElementById("order-msg").textContent = "✅ Заявка отправлена менеджеру! Скоро перезвоним.";
+                document.getElementById("order-msg").textContent = "✅ Заявка отправлена! Менеджер скоро позвонит.";
                 document.getElementById("phone").value = "";
             } else {
                 document.getElementById("order-msg").style.color = "#f87171";
-                document.getElementById("order-msg").textContent = "❌ Ошибка отправки. Проверьте токен и ID друга.";
+                document.getElementById("order-msg").textContent = "❌ Ошибка отправки. Попробуйте позже.";
             }
+        }).catch(function() {
+            btn.disabled = false;
+            btn.textContent = "Оформить заявку";
+            document.getElementById("order-msg").style.color = "#f87171";
+            document.getElementById("order-msg").textContent = "❌ Нет связи с почтовым сервером.";
         });
     };
 
     calc();
 })();
+</script>
+</body>
+</html>
+
 </script>
 
 </script>
