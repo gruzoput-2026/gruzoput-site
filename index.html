@@ -277,15 +277,10 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         });
     }
 
-    fSel.oninput = calc;
+       fSel.oninput = calc;
     tSel.oninput = calc;
     document.getElementById("weight").oninput = calc;
     document.getElementById("order-btn").onclick = function() {
-        var BOT_TOKEN = "ВСТАВЬТЕ_ТОКЕН_БОТА";
-        var FRIEND_ID = "ВСТАВЬТЕ_ID_ДРУГА";
-        var phone = document.getElementById("phone").value.trim();
-        if (!phone) {
-                document.getElementById("order-btn").onclick = function() {
         var TARGET_EMAIL = "battaliongaming173@gmail.com";
 
         var phone = document.getElementById("phone").value.trim();
@@ -301,7 +296,7 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
 
         var tInfo = getSelectedTariffs();
 
-        fetch("https://formsubmit.co" + TARGET_EMAIL, {
+        fetch("https://formsubmit." + "co/ajax/" + TARGET_EMAIL, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -341,9 +336,4 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
 </body>
 </html>
 
-</script>
-
-</script>
-</body>
-</html>
 
