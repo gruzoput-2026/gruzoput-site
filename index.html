@@ -142,9 +142,10 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         "Чернышевск:52.52,117.01|Чита:52.03,113.50|Шахты:47.71,40.21|Шелехов:52.21,104.09|Шилка:51.85,116.03|Элиста:46.31,44.26|" +
         "Энгельс:51.49,46.12|Южно-Сахалинск:46.96,142.74|Юрга:55.72,84.90|Якутск:62.04,129.68|Ярославль:57.63,39.87|Ясногорск:50.86,115.69";
 
-    var fSel = document.getElementById("c-from");
+        var fSel = document.getElementById("c-from");
     var tSel = document.getElementById("c-to");
-    var trSel = document.getElementById("tariff");
+    var dList = document.getElementById("cities-list");
+    var checks = document.querySelectorAll("#tariff-checks input");
     var cards = document.querySelectorAll(".tariff-card");
 
     var items = raw.split("|"), cities = {};
@@ -153,24 +154,34 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         var name = pair[0];
         var coords = pair[1].split(",");
         cities[name] = { lat: Number(coords[0]), lon: Number(coords[1]) };
-        fSel.add(new Option(name, name, false, name === "Чита"));
-        tSel.add(new Option(name, name, false, name === "Москва"));
+        var opt = document.createElement("option");
+        opt.value = name;
+        dList.appendChild(opt);
+    }
+
+    function syncCards() {
+        var activeVals = [];
+        checks.forEach(function(ch) { if (ch.checked) activeVals.push(ch.value); });
+        cards.forEach(function(c) {
+            c.classList.toggle("active", activeVals.indexOf(c.getAttribute("data-tariff")) !== -1);
+        });
     }
 
     cards.forEach(function(card) {
         card.onclick = function() {
-            trSel.value = card.getAttribute("data-tariff");
-            cards.forEach(function(c) { c.classList.remove("active"); });
-            card.classList.add("active");
+            var val = card.getAttribute("data-tariff");
+            checks.forEach(function(ch) {
+                if (ch.value === val) ch.checked = !ch.checked;
+            });
+            syncCards();
             calc();
             document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
         };
     });
 
-    trSel.onchange = function() {
-        cards.forEach(function(c) { c.classList.toggle("active", c.getAttribute("data-tariff") === trSel.value); });
-        calc();
-    };
+    checks.forEach(function(ch) {
+        ch.onchange = function() { syncCards(); calc(); };
+    });
 
     var ymap = null;
     if (window.ymaps) {
@@ -182,70 +193,120 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         });
     }
 
-    function calc() {
-        var c1 = fSel.value, c2 = tSel.value, p1 = cities[c1], p2 = cities[c2];
-        var w = Math.max(1, Number(document.getElementById("weight").value) || 1);
-        var m = Number(trSel.value) || 1;
-        document.getElementById("r-route").textContent = c1 + " → " + c2;
-
-        if (c1 === c2) {
-            document.getElementById("r-dist").textContent = "По городу";
-            document.getElementById("r-days").textContent = "1 дн.";
-            document.getElementById("r-price").textContent = Math.round((600 + w * 15) * m).toLocaleString("ru-RU") + " ₽";
-        } else {
-            var R = 6371, dLat = (p2.lat - p1.lat) * Math.PI / 180, dLon = (p2.lon - p1.lon) * Math.PI / 180;
-            var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(p1.lat * Math.PI / 180) * Math.cos(p2.lat * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-            var d = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25);
-            var dm = Math.max(1, Math.ceil(d / (m === 1.7 ? 1400 : (m === 0.9 ? 600 : 750))));
-            document.getElementById("r-dist").textContent = d.toLocaleString("ru-RU") + " км";
-            document.getElementById("r-days").textContent = dm + "–" + (dm + 2) + " дн.";
-            document.getElementById("r-price").textContent = Math.round((900 + d * 0.48 * Math.pow(w, 0.75)) * m).toLocaleString("ru-RU") + " ₽";
-        }
-        document.getElementById("order-msg").textContent = "";
-
-               if (ymap) {
-            try {
-                ymap.geoObjects.removeAll();
-                var pt1 = [p1.lat, p1.lon], pt2 = [p2.lat, p2.lon];
-                if (c1 === c2) {
-                    ymap.geoObjects.add(new ymaps.Placemark(pt1, { balloonContent: c1 }, { preset: "islands#orangeDotIcon" }));
-                    ymap.setCenter(pt1, 10);
-                } else {
-                    ymaps.route([pt1, pt2], { mapStateAutoApply: true }).then(function(route) {
-                        route.getPaths().options.set({ strokeColor: "#f97316", strokeWidth: 5, opacity: 0.9 });
-                        ymap.geoObjects.add(route);
-                        var km = Math.round(route.getLength() / 1000);
-                        if (km > 0) document.getElementById("r-dist").textContent = km.toLocaleString("ru-RU") + " км";
-                    }, function() {
-                        ymap.geoObjects.add(new ymaps.Placemark(pt1, { balloonContent: "Откуда: " + c1 }, { preset: "islands#orangeDotIcon" }));
-                        ymap.geoObjects.add(new ymaps.Placemark(pt2, { balloonContent: "Куда: " + c2 }, { preset: "islands#darkBlueDotIcon" }));
-                        var line = new ymaps.Polyline([pt1, pt2], {}, { strokeColor: "#f97316", strokeWidth: 4 });
-                        ymap.geoObjects.add(line);
-                        ymap.setBounds(line.geometry.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
-                    });
-                
-
-                }
-            } catch (e) {}
-        }
+    function getSelectedTariffs() {
+        var names = [], extra = 0, count = 0, isExpress = false, isRail = false;
+        checks.forEach(function(ch) {
+            if (ch.checked) {
+                var v = Number(ch.value);
+                names.push(ch.getAttribute("data-name"));
+                extra += (v - 1);
+                count++;
+                if (v === 1.7) isExpress = true;
+                if (v === 0.9) isRail = true;
+            }
+        });
+        var mult = count === 0 ? 1 : Math.max(0.85, 1 + extra);
+        return { text: names.length ? names.join(" + ") : "Стандарт", mult: mult, isExpress: isExpress, isRail: isRail };
     }
 
-    fSel.onchange = calc;
-    tSel.onchange = calc;
+    function getCoords(cityName) {
+        if (cities[cityName]) return Promise.resolve([cities[cityName].lat, cities[cityName].lon]);
+        if (!window.ymaps) return Promise.resolve(null);
+        return ymaps.geocode("Россия, " + cityName, { results: 1 }).then(function(res) {
+            var obj = res.geoObjects.get(0);
+            if (!obj) return null;
+            var coords = obj.geometry.getCoordinates();
+            cities[cityName] = { lat: coords[0], lon: coords[1] };
+            return coords;
+        });
+    }
+
+    function calc() {
+        var c1 = fSel.value.trim(), c2 = tSel.value.trim();
+        if (c1.length < 2 || c2.length < 2) return;
+
+        Promise.all([getCoords(c1), getCoords(c2)]).then(function(res) {
+            var pt1 = res[0], pt2 = res[1];
+            if (!pt1 || !pt2) return;
+
+            var w = Math.max(1, Number(document.getElementById("weight").value) || 1);
+            var tInfo = getSelectedTariffs();
+            var m = tInfo.mult;
+
+            document.getElementById("r-route").textContent = c1 + " → " + c2;
+            document.getElementById("r-tariffs").textContent = tInfo.text;
+
+            if (c1.toLowerCase() === c2.toLowerCase()) {
+                document.getElementById("r-dist").textContent = "По городу";
+                document.getElementById("r-days").textContent = "1 дн.";
+                document.getElementById("r-price").textContent = Math.round((600 + w * 15) * m).toLocaleString("ru-RU") + " ₽";
+            } else {
+                var R = 6371, dLat = (pt2[0] - pt1[0]) * Math.PI / 180, dLon = (pt2[1] - pt1[1]) * Math.PI / 180;
+                var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(pt1[0] * Math.PI / 180) * Math.cos(pt2[0] * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+                var d = Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 1.25);
+                var speed = tInfo.isExpress ? 1400 : (tInfo.isRail ? 600 : 750);
+                var dm = Math.max(1, Math.ceil(d / speed));
+                document.getElementById("r-dist").textContent = d.toLocaleString("ru-RU") + " км";
+                document.getElementById("r-days").textContent = dm + "–" + (dm + 2) + " дн.";
+                document.getElementById("r-price").textContent = Math.round((900 + d * 0.48 * Math.pow(w, 0.75)) * m).toLocaleString("ru-RU") + " ₽";
+            }
+
+            if (ymap) {
+                ymap.geoObjects.removeAll();
+                ymap.geoObjects.add(new ymaps.Placemark(pt1, { balloonContent: "Откуда: " + c1 }, { preset: "islands#orangeDotIcon" }));
+                ymap.geoObjects.add(new ymaps.Placemark(pt2, { balloonContent: "Куда: " + c2 }, { preset: "islands#darkBlueDotIcon" }));
+                if (c1.toLowerCase() === c2.toLowerCase()) {
+                    ymap.setCenter(pt1, 10);
+                } else {
+                    var line = new ymaps.Polyline([pt1, pt2], {}, { strokeColor: "#f97316", strokeWidth: 4 });
+                    ymap.geoObjects.add(line);
+                    ymap.setBounds(line.geometry.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
+                }
+            }
+        });
+    }
+
+    fSel.oninput = calc;
+    tSel.oninput = calc;
     document.getElementById("weight").oninput = calc;
     document.getElementById("order-btn").onclick = function() {
+        var BOT_TOKEN = "ВСТАВЬТЕ_ТОКЕН_БОТА";
+        var FRIEND_ID = "ВСТАВЬТЕ_ID_ДРУГА";
         var phone = document.getElementById("phone").value.trim();
         if (!phone) {
             document.getElementById("order-msg").style.color = "#f87171";
             document.getElementById("order-msg").textContent = "⚠️ Введите номер телефона для связи!";
             return;
         }
-        document.getElementById("order-msg").style.color = "#4ade80";
-        document.getElementById("order-msg").textContent = "✅ Заявка " + fSel.value + " → " + tSel.value + " (" + document.getElementById("r-price").textContent + ", тел: " + phone + ") принята! Менеджер скоро позвонит.";
+        var tInfo = getSelectedTariffs();
+        var text = "🚚 НОВАЯ ЗАЯВКА С САЙТА ГРУЗОПУТЬ\n\n" +
+                   "📍 Маршрут: " + fSel.value + " → " + tSel.value + "\n" +
+                   "📏 Расстояние: " + document.getElementById("r-dist").textContent + "\n" +
+                   "⚖️ Вес груза: " + document.getElementById("weight").value + " кг\n" +
+                   "📦 Типы перевозки: " + tInfo.text + "\n" +
+                   "💰 Итого: " + document.getElementById("r-price").textContent + "\n" +
+                   "📞 Телефон: " + phone;
+
+        fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: FRIEND_ID, text: text })
+        }).then(function(res) {
+            if (res.ok) {
+                document.getElementById("order-msg").style.color = "#4ade80";
+                document.getElementById("order-msg").textContent = "✅ Заявка отправлена менеджеру! Скоро перезвоним.";
+                document.getElementById("phone").value = "";
+            } else {
+                document.getElementById("order-msg").style.color = "#f87171";
+                document.getElementById("order-msg").textContent = "❌ Ошибка отправки. Проверьте токен и ID друга.";
+            }
+        });
     };
 
     calc();
 })();
+</script>
+
 </script>
 </body>
 </html>
