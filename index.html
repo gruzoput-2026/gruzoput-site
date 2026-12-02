@@ -262,18 +262,43 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
                 document.getElementById("r-price").textContent = Math.round((900 + d * 0.48 * Math.pow(w, 0.75)) * m).toLocaleString("ru-RU") + " ₽";
             }
 
-            if (ymap) {
+                       if (ymap) {
                 ymap.geoObjects.removeAll();
                 ymap.geoObjects.add(new ymaps.Placemark(pt1, { balloonContent: "Откуда: " + c1 }, { preset: "islands#orangeDotIcon" }));
                 ymap.geoObjects.add(new ymaps.Placemark(pt2, { balloonContent: "Куда: " + c2 }, { preset: "islands#darkBlueDotIcon" }));
+
                 if (c1.toLowerCase() === c2.toLowerCase()) {
                     ymap.setCenter(pt1, 10);
                 } else {
-                    var line = new ymaps.Polyline([pt1, pt2], {}, { strokeColor: "#f97316", strokeWidth: 4 });
-                    ymap.geoObjects.add(line);
-                    ymap.setBounds(line.geometry.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
+                    var osrmUrl = "https://router.project-osrm." + "org/route/v1/driving/" +
+                        pt1[1] + "," + pt1[0] + ";" + pt2[1] + "," + pt2[0] + "?overview=full&geometries=geojson";
+
+                    fetch(osrmUrl).then(function(r) { return r.json(); }).then(function(data) {
+                        if (data.routes && data.routes[0]) {
+                            var roadCoords = data.routes[0].geometry.coordinates.map(function(c) { return [c[1], c[0]]; });
+                            var roadLine = new ymaps.Polyline(roadCoords, {}, { strokeColor: "#f97316", strokeWidth: 5, opacity: 0.9 });
+                            ymap.geoObjects.add(roadLine);
+                            ymap.setBounds(roadLine.geometry.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
+
+                            var realKm = Math.round(data.routes[0].distance / 1000);
+                            if (realKm > 0) {
+                                document.getElementById("r-dist").textContent = realKm.toLocaleString("ru-RU") + " км";
+                                var speed = tInfo.isExpress ? 1400 : (tInfo.isRail ? 600 : 750);
+                                var dm = Math.max(1, Math.ceil(realKm / speed));
+                                document.getElementById("r-days").textContent = dm + "–" + (dm + 2) + " дн.";
+                                document.getElementById("r-price").textContent = Math.round((900 + realKm * 0.48 * Math.pow(w, 0.75)) * m).toLocaleString("ru-RU") + " ₽";
+                            }
+                        } else {
+                            throw new Error();
+                        }
+                    }).catch(function() {
+                        var line = new ymaps.Polyline([pt1, pt2], {}, { strokeColor: "#f97316", strokeWidth: 4 });
+                        ymap.geoObjects.add(line);
+                        ymap.setBounds(line.geometry.getBounds(), { checkZoomRange: true, zoomMargin: 40 });
+                    });
                 }
             }
+
         });
     }
 
