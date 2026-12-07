@@ -341,7 +341,7 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         cityTimer = setTimeout(calc, 400);
     }
 
-        fSel.oninput = onCityInput;
+           fSel.oninput = onCityInput;
     tSel.oninput = onCityInput;
     document.getElementById("weight").oninput = updateNumbers;
 
@@ -354,7 +354,6 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         var phoneVal = document.getElementById("phone").value.trim();
         var daysText = document.getElementById("r-days").textContent;
 
-        // Считаем ориентировочную дату доставки от сегодняшнего дня
         var nums = daysText.match(/\d+/g);
         var minD = nums ? parseInt(nums[0], 10) : 1;
         var maxD = (nums && nums[1]) ? parseInt(nums[1], 10) : minD;
@@ -373,9 +372,6 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
 
         window.open(YANDEX_FORM_URL + params, "_blank");
     };
-
-    };
-
 
     calc();
 })();
