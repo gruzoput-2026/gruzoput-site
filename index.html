@@ -341,7 +341,18 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         cityTimer = setTimeout(calc, 400);
     }
 
-           fSel.oninput = onCityInput;
+               // Автоматически добавляем поле ввода ФИО заказчика над полем телефона
+    var phoneInputEl = document.getElementById("phone");
+    if (phoneInputEl && !document.getElementById("fio")) {
+        var fioInputEl = document.createElement("input");
+        fioInputEl.type = "text";
+        fioInputEl.id = "fio";
+        fioInputEl.placeholder = "ФИО заказчика (полностью)";
+        fioInputEl.style.cssText = "width:100%;padding:12px;border-radius:8px;border:none;font-size:16px;margin-bottom:10px";
+        phoneInputEl.parentNode.insertBefore(fioInputEl, phoneInputEl);
+    }
+
+    fSel.oninput = onCityInput;
     tSel.oninput = onCityInput;
     document.getElementById("weight").oninput = updateNumbers;
 
@@ -352,6 +363,7 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         var routeAndWeight = fSel.value + " → " + tSel.value + " (" + tInfo.text + "), " + document.getElementById("weight").value + " кг";
         var priceVal = document.getElementById("r-price").textContent;
         var phoneVal = document.getElementById("phone").value.trim();
+        var fioVal   = document.getElementById("fio") ? document.getElementById("fio").value.trim() : "";
         var daysText = document.getElementById("r-days").textContent;
 
         var nums = daysText.match(/\d+/g);
@@ -368,7 +380,8 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         var params = "?answer_short_text_9008995456957700=" + encodeURIComponent(routeAndWeight) +
                      "&answer_short_text_9008995456998638=" + encodeURIComponent(priceVal) +
                      (phoneVal ? "&answer_short_text_9008995457016096=" + encodeURIComponent(phoneVal) : "") +
-                     "&answer_short_text_9008995904391320=" + encodeURIComponent(deliveryDateStr);
+                     "&answer_short_text_9008995904391320=" + encodeURIComponent(deliveryDateStr) +
+                     (fioVal ? "&answer_short_text_9008995905091806=" + encodeURIComponent(fioVal) : "");
 
         window.open(YANDEX_FORM_URL + params, "_blank");
     };
@@ -378,4 +391,3 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
 </script>
 </body>
 </html>
-
