@@ -345,23 +345,36 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
     tSel.oninput = onCityInput;
     document.getElementById("weight").oninput = updateNumbers;
 
-    document.getElementById("order-btn").onclick = function() {
-        var YANDEX_FORM_URL = "https://forms.yandex.ru/u/6b0fde4695add50aa4dcaae2";
+       document.getElementById("order-btn").onclick = function() {
+        var YANDEX_FORM_URL = "https://forms.yandex." + "ru/u/6b0fde4695add50aa4dcaae2";
 
         var tInfo = getSelectedTariffs();
         var routeAndWeight = fSel.value + " → " + tSel.value + " (" + tInfo.text + "), " + document.getElementById("weight").value + " кг";
         var priceVal = document.getElementById("r-price").textContent;
         var phoneVal = document.getElementById("phone").value.trim();
+        var daysText = document.getElementById("r-days").textContent;
+
+        // Считаем ориентировочную дату доставки от сегодняшнего дня
+        var nums = daysText.match(/\d+/g);
+        var minD = nums ? parseInt(nums[0], 10) : 1;
+        var maxD = (nums && nums[1]) ? parseInt(nums[1], 10) : minD;
+        var d1 = new Date(); d1.setDate(d1.getDate() + minD);
+        var d2 = new Date(); d2.setDate(d2.getDate() + maxD);
+        var fmt = function(d) { return d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" }); };
+        var deliveryDateStr = (minD === maxD) ? fmt(d1) + " (" + daysText + ")" : fmt(d1) + " – " + fmt(d2) + " (" + daysText + ")";
 
         document.getElementById("order-msg").style.color = "#4ade80";
         document.getElementById("order-msg").textContent = "✅ Переходим к подтверждению заявки...";
 
+        // Подставляем в форму (срок доставки передается и в 4-е поле, и в описание)
         var params = "?answer_short_text_9008995456957700=" + encodeURIComponent(routeAndWeight) +
                      "&answer_short_text_9008995456998638=" + encodeURIComponent(priceVal) +
-                     (phoneVal ? "&answer_short_text_9008995457016096=" + encodeURIComponent(phoneVal) : "");
+                     (phoneVal ? "&answer_short_text_9008995457016096=" + encodeURIComponent(phoneVal) : "") +
+                     "&answer_short_text_9008995457016097=" + encodeURIComponent(deliveryDateStr);
 
         window.open(YANDEX_FORM_URL + params, "_blank");
     };
+
 
     calc();
 })();
