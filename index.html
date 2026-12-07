@@ -341,7 +341,7 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         cityTimer = setTimeout(calc, 400);
     }
 
-               // Автоматически добавляем поле ввода ФИО заказчика над полем телефона
+        // Автоматически добавляем поля ФИО и паспортных данных над полем телефона
     var phoneInputEl = document.getElementById("phone");
     if (phoneInputEl && !document.getElementById("fio")) {
         var fioInputEl = document.createElement("input");
@@ -350,6 +350,13 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         fioInputEl.placeholder = "ФИО заказчика (полностью)";
         fioInputEl.style.cssText = "width:100%;padding:12px;border-radius:8px;border:none;font-size:16px;margin-bottom:10px";
         phoneInputEl.parentNode.insertBefore(fioInputEl, phoneInputEl);
+
+        var passInputEl = document.createElement("input");
+        passInputEl.type = "text";
+        passInputEl.id = "passport";
+        passInputEl.placeholder = "Паспортные данные (серия и номер)";
+        passInputEl.style.cssText = "width:100%;padding:12px;border-radius:8px;border:none;font-size:16px;margin-bottom:10px";
+        phoneInputEl.parentNode.insertBefore(passInputEl, phoneInputEl);
     }
 
     fSel.oninput = onCityInput;
@@ -364,6 +371,7 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         var priceVal = document.getElementById("r-price").textContent;
         var phoneVal = document.getElementById("phone").value.trim();
         var fioVal   = document.getElementById("fio") ? document.getElementById("fio").value.trim() : "";
+        var passVal  = document.getElementById("passport") ? document.getElementById("passport").value.trim() : "";
         var daysText = document.getElementById("r-days").textContent;
 
         var nums = daysText.match(/\d+/g);
@@ -381,7 +389,8 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
                      "&answer_short_text_9008995456998638=" + encodeURIComponent(priceVal) +
                      (phoneVal ? "&answer_short_text_9008995457016096=" + encodeURIComponent(phoneVal) : "") +
                      "&answer_short_text_9008995904391320=" + encodeURIComponent(deliveryDateStr) +
-                     (fioVal ? "&answer_short_text_9008995905091806=" + encodeURIComponent(fioVal) : "");
+                     (fioVal ? "&answer_short_text_9008995905091806=" + encodeURIComponent(fioVal) : "") +
+                     (passVal ? "&answer_short_text_9008995905863292=" + encodeURIComponent(passVal) : "");
 
         window.open(YANDEX_FORM_URL + params, "_blank");
     };
