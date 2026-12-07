@@ -345,7 +345,7 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
     tSel.oninput = onCityInput;
     document.getElementById("weight").oninput = updateNumbers;
 
-       document.getElementById("order-btn").onclick = function() {
+    document.getElementById("order-btn").onclick = function() {
         var YANDEX_FORM_URL = "https://forms.yandex." + "ru/u/6b0fde4695add50aa4dcaae2";
 
         var tInfo = getSelectedTariffs();
@@ -366,13 +366,14 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         document.getElementById("order-msg").style.color = "#4ade80";
         document.getElementById("order-msg").textContent = "✅ Переходим к подтверждению заявки...";
 
-        // Подставляем в форму (срок доставки передается и в 4-е поле, и в описание)
         var params = "?answer_short_text_9008995456957700=" + encodeURIComponent(routeAndWeight) +
                      "&answer_short_text_9008995456998638=" + encodeURIComponent(priceVal) +
                      (phoneVal ? "&answer_short_text_9008995457016096=" + encodeURIComponent(phoneVal) : "") +
-                     "&answer_short_text_9008995457016097=" + encodeURIComponent(deliveryDateStr);
+                     "&answer_short_text_9008995904391320=" + encodeURIComponent(deliveryDateStr);
 
         window.open(YANDEX_FORM_URL + params, "_blank");
+    };
+
     };
 
 
