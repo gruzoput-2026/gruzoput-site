@@ -380,7 +380,7 @@ document.write('<scr'+'ipt src="https://api-maps.'+'yandex.ru/2.1/?apikey=a1623a
         var d1 = new Date(); d1.setDate(d1.getDate() + minD);
         var d2 = new Date(); d2.setDate(d2.getDate() + maxD);
         var fmt = function(d) { return d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" }); };
-        var deliveryDateStr = (minD === maxD) ? fmt(d1) + " (" + daysText + ")" : fmt(d1) + " – " + fmt(d2) + " (" + daysText + ")";
+        var deliveryDateStr = (minD === maxD) ? "прибытие " + fmt(d1) + " (в пути " + daysText + ")" : "прибытие с " + fmt(d1) + " по " + fmt(d2) + " (в пути " + daysText + ")";
 
         document.getElementById("order-msg").style.color = "#4ade80";
         document.getElementById("order-msg").textContent = "✅ Переходим к подтверждению заявки...";
